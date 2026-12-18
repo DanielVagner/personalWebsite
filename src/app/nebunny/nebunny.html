@@ -9,7 +9,7 @@
       <div class="hero-copy"><div class="eyebrow game-id"><span class="dot"></span> Nebunny · {{ t().footer }}</div>
       <h1 class="h">{{ t().title }}<br><span class="grad">{{ t().headline }}</span></h1>
       <p>{{ t().description }}</p>
-      <div class="actions"><a href="#game" class="btn btn--primary btn--lg">{{ t().explore }} <span aria-hidden="true">↓</span></a><a [href]="link('privacy-policy')" class="btn btn--ghost btn--lg">{{ t().privacy }}</a></div>
+      <div class="actions"><a [href]="home + '#game'" class="btn btn--primary btn--lg">{{ t().explore }} <span aria-hidden="true">↓</span></a><a [href]="home + '#trailer'" (click)="playTrailer(player)" class="btn btn--ghost btn--lg">{{ t().trailer }}</a><a [href]="link('privacy-policy')" class="btn btn--ghost btn--lg">{{ t().privacy }}</a></div>
       </div>
       <div class="hero-visual"><div class="orbit o1"></div><div class="orbit o2"></div><img class="icon" src="/nebunny-media/icon.png" alt="Nebunny, rabbit in a space helmet"><div class="spark s1">✦</div><div class="spark s2">✧</div><div class="spark s3">✦</div></div>
     </section>
@@ -21,7 +21,11 @@
         <div class="thumbs">@for (i of screenshots; track i) {<button (click)="selected.set(i - 1)" [class.chosen]="selected() === i - 1" [attr.aria-label]="t().gallery[i - 1]"><img [src]="'/nebunny-media/world-' + i + '.png'" alt=""></button>}</div>
       </div>
     </section>
-    <section class="section family"><div class="container family-inner"><div><h2 class="h h2">{{ t().family }}</h2><p>{{ t().familyDesc }}</p></div><div class="trailer-card"><span class="trailer-mark" aria-hidden="true">▷</span><div><h3>{{ t().trailer }}</h3><p>{{ t().trailerNote }}</p></div></div></div></section>
+    <section class="section family"><div class="container family-inner"><div><h2 class="h h2">{{ t().family }}</h2><p>{{ t().familyDesc }}</p></div><video #player id="trailer" controls playsinline preload="none" poster="/nebunny-media/feature.png"
+        [attr.aria-label]="t().trailer" [src]="'/nebunny-media/trailer-' + lang() + '.mp4'">
+        <track kind="captions" [srclang]="lang()" [label]="lang() === 'cs' ? 'Čeština' : 'English'" [src]="'/nebunny-media/trailer-' + lang() + '.vtt'">
+        <a [href]="'/nebunny-media/trailer-' + lang() + '.mp4'">{{ t().trailer }}</a>
+      </video></div></section>
     <section class="section container parents"><div><h2 class="h h2">{{ t().legal }}</h2><p>{{ t().legalDesc }}</p></div><div class="legal-links"><a [href]="link('privacy-policy')">{{ t().privacy }} <span>↗</span></a><a [href]="link('terms')">{{ t().terms }} <span>↗</span></a><a [href]="link('support')">{{ t().support }} <span>↗</span></a></div></section>
   </main>
 } @else {

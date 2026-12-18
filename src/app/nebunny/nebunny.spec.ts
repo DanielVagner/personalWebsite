@@ -55,6 +55,19 @@ describe('Nebunny', () => {
     expect(image.getAttribute('src')).toBe('/nebunny-media/world-3.png');
   });
 
+  it('loads one trailer on demand in the selected language', () => {
+    const root = render('/nebunny?lang=en');
+    const video = root.querySelector<HTMLVideoElement>('video#trailer')!;
+    expect(root.querySelector('a[href="/nebunny?lang=en#trailer"]')).not.toBeNull();
+    expect(root.querySelector('a[href="/nebunny?lang=en#game"]')).not.toBeNull();
+    expect(video.controls).toBe(true);
+    expect(video.preload).toBe('none');
+    expect(video.getAttribute('src')).toBe('/nebunny-media/trailer-en.mp4');
+    root.querySelector<HTMLButtonElement>('.langs button')!.click();
+    fixture.detectChanges();
+    expect(video.getAttribute('src')).toBe('/nebunny-media/trailer-cs.mp4');
+  });
+
   it('switches language and preserves it in the URL and links', () => {
     const root = render('/nebunny?lang=en');
     root.querySelector<HTMLButtonElement>('.langs button')!.click();

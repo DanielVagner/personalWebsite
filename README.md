@@ -51,7 +51,7 @@ The approved Nebunny preview is served by a separate standalone root component
 without changing the portfolio. Its screenshots and icon live in
 `public/nebunny-media`.
 
-- `/nebunny` — game presentation and screenshot gallery
+- `/nebunny` — game presentation, screenshot gallery and on-demand 30-second trailer (Czech and English narration and captions)
 - `/nebunny/privacy-policy` — draft privacy policy
 - `/nebunny/terms` — draft terms of use
 - `/nebunny/support` — support contact

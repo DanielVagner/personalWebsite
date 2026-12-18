@@ -10,8 +10,8 @@ const copy = {
     planets: 'Sedm světů k objevování.', planetsDesc: 'Každá planeta přináší nové prostředí, schopnosti a přátele.',
     gallery: ['Mořská perla','Podmořský svět','Krystalové jeskyně','Mlhovina Cukrová vata','Vesmírné dobrodružství','Přátelé a výzvy','Jetpack a skoky','Hra pro každého'],
     family: 'Dobrodružství pro celou rodinu.', familyDesc: 'Jednoduché ovládání pro nejmenší hráče, více výzev pro zkušenější objevitele.',
-    features: [['7 planet','Jedinečné světy plné překvapení.'],['3 obtížnosti','Každý si najde vlastní tempo.'],['2 planety zdarma','Jednorázové odemčení celého dobrodružství.'],['Bez reklam','Soustřeď se jen na hraní.']],
-    trailer: 'Trailer', trailerNote: 'Nový trailer z aktuální verze hry připravujeme.',
+    features: [['7 planet','Jedinečné světy plné překvapení.'],['3 obtížnosti','Každý si najde vlastní tempo.'],['3 planety zdarma','Jednorázové odemčení celého dobrodružství.'],['Bez reklam','Soustřeď se jen na hraní.']],
+    trailer: 'Přehrát trailer',
     legal: 'Informace pro rodiče', legalDesc: 'Informace o soukromí, podmínkách používání a kontakt na podporu.',
     preview: 'Pracovní návrh — není připraven k odeslání do obchodu.',
     privacyTitle: 'Zásady ochrany soukromí', privacyIntro: 'Nebunny je rodinná hra primárně určená mladším dětem. Tato stránka bude obsahovat informace o zpracování údajů při používání hry.',
@@ -26,8 +26,8 @@ const copy = {
     planets: 'Seven worlds to discover.', planetsDesc: 'Every planet brings a new environment, abilities and friends.',
     gallery: ['Pearl Sea','Underwater world','Crystal Caves','Cotton Candy Nebula','Space adventure','Friends and challenges','Jetpack and jumps','A game for everyone'],
     family: 'An adventure for the whole family.', familyDesc: 'Simple controls for little players, with more challenges for experienced explorers.',
-    features: [['7 planets','Unique worlds full of surprises.'],['3 difficulties','Play at your own pace.'],['2 free planets','A single purchase unlocks the adventure.'],['No ads','Just enjoy the game.']],
-    trailer: 'Trailer', trailerNote: 'A new trailer from the current game is in preparation.',
+    features: [['7 planets','Unique worlds full of surprises.'],['3 difficulties','Play at your own pace.'],['3 free planets','A single purchase unlocks the adventure.'],['No ads','Just enjoy the game.']],
+    trailer: 'Watch trailer',
     legal: 'For parents', legalDesc: 'Privacy information, terms of use and contact details for support.',
     preview: 'Working draft — not ready for store submission.',
     privacyTitle: 'Privacy policy', privacyIntro: 'Nebunny is a family game designed primarily for young children. This page will explain how information is handled while using the game.',
@@ -47,6 +47,7 @@ const copy = {
 export class Nebunny {
   protected readonly lang = signal<'cs' | 'en'>(new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'cs');
   protected readonly t = computed(() => copy[this.lang()]);
+  protected get home(): string { return location.pathname + location.search; }
   protected readonly page = location.pathname.split('/').filter(Boolean)[1] ?? '';
   protected readonly selected = signal(0);
   protected readonly screenshots = [1,2,3,4,5,6,7,8];
@@ -65,5 +66,9 @@ export class Nebunny {
     history.replaceState(null, '', url);
   }
   protected link(page = ''): string { return '/nebunny' + (page ? '/' + page : '') + '?lang=' + this.lang(); }
+  protected playTrailer(player: HTMLVideoElement): void {
+    // The anchor still leads to the native controls if the browser blocks playback.
+    void player.play().catch(() => player.focus({ preventScroll: true }));
+  }
   protected move(direction: number): void { this.selected.update(i => (i + direction + this.screenshots.length) % this.screenshots.length); }
 }
