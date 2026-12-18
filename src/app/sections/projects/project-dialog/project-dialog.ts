@@ -1,3 +1,4 @@
+import { MatButton, MatIconButton } from '@angular/material/button';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -24,7 +25,7 @@ export interface ProjectDialogClose {
 /** Case study detail in a native modal <dialog>. Opens whenever `project` is set. */
 @Component({
   selector: 'app-project-dialog',
-  imports: [ProjectPreview],
+  imports: [MatButton, MatIconButton, ProjectPreview],
   templateUrl: './project-dialog.html',
   styleUrl: './project-dialog.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

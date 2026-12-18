@@ -5,81 +5,99 @@
 }
 
 .hero {
-  position: relative;
-  padding-block: clamp(56px, 8vw, 88px) clamp(80px, 9vw, 110px);
+  padding-block: clamp(32px, 5vw, 74px) 80px;
 }
 
-// The glow is wider than small screens, so it is clipped by its own wrapper.
-.hero__bg {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.hero__glow {
-  position: absolute;
-  top: clamp(300px, 34vw, 420px);
-  left: 50%;
-  width: 1100px;
-  height: 700px;
-  transform: translateX(-50%);
-  background: radial-gradient(closest-side, rgba(61, 123, 255, 0.16), transparent);
-}
-
-.hero__inner {
-  position: relative;
-  display: flex;
-  flex-direction: column;
+.hero__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
   align-items: center;
-  text-align: center;
+  gap: 3%;
+  @include down(800px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
 }
 
 .hero__kicker {
-  margin: 0 0 22px;
-  font-size: 17px;
-  font-weight: 600;
+  margin: 0 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(15px, 1.2vw, 17px);
+  font-weight: 550;
+  img {
+    border-radius: 50%;
+  }
 }
 
 .hero__title {
-  max-width: 100%;
-  font-size: clamp(38px, 8.5vw, 96px);
-  line-height: 1.04;
-  letter-spacing: -0.045em;
+  font-size: clamp(42px, 5.55vw, 78px);
+  line-height: 1.06;
+  font-weight: 720;
+  letter-spacing: -0.048em;
+  text-wrap: initial;
+  @include down(800px) {
+    font-size: clamp(35px, 10.1vw, 64px);
+  }
 }
 
 .hero__subtitle {
-  max-width: 680px;
-  margin: 26px 0 0;
+  margin: 24px 0 0;
+  max-width: 555px;
   color: var(--text-muted);
-  font-size: clamp(17px, 1.6vw, 20px);
-  font-weight: 500;
-  line-height: 1.5;
+  font-size: clamp(15px, 1.28vw, 18px);
+  line-height: 1.65;
 }
 
 .hero__actions {
   display: flex;
+  gap: 12px;
+  margin-top: 30px;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 14px 16px;
-  margin-top: 38px;
+  @include down(1040px) {
+    .btn {
+      padding-inline: 16px;
+      font-size: 14px;
+      min-height: 48px;
+    }
+  }
+  @include down(420px) {
+    gap: 8px;
+    .btn {
+      padding-inline: 12px;
+      font-size: 13px;
+      flex: auto;
+    }
+    .end-icon {
+      margin-left: 4px;
+      width: 16px;
+    }
+  }
+  @include down(355px) {
+    .btn {
+      width: 100%;
+    }
+  }
+}
 
-  @include down($bp-sm) {
-    flex-direction: column;
-    align-items: stretch;
-    width: 100%;
-    max-width: 340px;
+app-hero-art {
+  width: 100%;
+  max-width: 600px;
+  justify-self: center;
+  @include down(800px) {
+    width: min(94%, 390px);
   }
 }
 
 .hero__scroll {
   display: flex;
+  justify-content: center;
   align-items: center;
   gap: 10px;
-  margin-top: 34px;
-  color: #7c8191;
-  font-size: 12px;
+  margin-block: 34px 26px;
+  color: var(--text-muted);
+  font-size: 13px;
 }
 
 .hero__mouse {
@@ -104,8 +122,9 @@
 .hero__stage {
   position: relative;
   width: 100%;
-  max-width: 1180px;
-  margin-top: clamp(44px, 6vw, 64px);
+  padding: clamp(8px, 2.4vw, 36px);
+  background: var(--tint);
+  border-radius: clamp(24px, 3vw, 44px);
 }
 
 .hero__badge {
@@ -118,16 +137,14 @@
   gap: 14px;
   max-width: calc(100% - 24px);
   padding: 14px 20px 14px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: var(--radius);
-  background: rgba(24, 27, 35, 0.92);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background: var(--card);
+  color: var(--accent);
+  box-shadow: var(--mat-sys-level2);
   text-align: left;
 
   @include up($bp-lg) {
-    right: -28px;
+    right: 48px;
     padding: 16px 22px 16px 16px;
   }
 }
@@ -143,6 +160,7 @@
   strong {
     font-size: 15px;
     font-weight: 650;
+    color: var(--text);
   }
 
   span {

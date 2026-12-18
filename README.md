@@ -7,7 +7,7 @@ Website for winning freelance projects: web apps, mobile apps and architecture.
 ## Tech stack
 
 - **Angular 22**: standalone components, signals, zoneless change detection, Signal Forms
-- **SCSS**: design tokens in `src/styles.scss`, breakpoint mixins in `src/styles/_mixins.scss`
+- **Angular Material 3** supplies buttons, cards, ripple effects and form fields. Both pages share the theme in `src/styles.scss` and breakpoints in `src/styles/_mixins.scss`. The theme follows the device by default. The sun and moon button switches between light and dark and remembers the selection in `localStorage`.
 - **CZ / EN**: `LanguageService` (signal) with all copy in `src/app/i18n/*.i18n.ts`; the choice is stored in `localStorage` and defaults to the browser language
 - **Vercel**: static hosting, Web Analytics and the `api/contact.ts` serverless function that e-mails project briefs via nodemailer/Gmail
 
@@ -20,8 +20,20 @@ npm install
 npm start          # http://localhost:4200
 ```
 
-The contact form posts to `/api/contact`, which only exists on Vercel (or `vercel dev`).
-On `ng serve` the form shows its error state with an e-mail fallback.
+The project brief and Nebunny support forms post to `/api/contact`. Angular's
+`ng serve` only runs the frontend. A local 404 on support leaves the draft
+available in a mailto link. The visitor sends it from their own email app.
+
+For SMTP delivery run `vercel dev` with server-side credentials or use a Vercel
+deployment. Configure `EMAIL_USER` (Gmail sender and recipient) and `EMAIL_PASS`
+(app password) in each target environment. Keep these out of the frontend and Git.
+Confirm the recipient matches the published support address. The visitor's address
+goes in Reply-To. The support subject is always `Nebunny support` in both languages.
+
+Both forms use Vercel BotID Basic, an empty honeypot field and a per-instance
+limit of five attempts per IP in ten minutes. BotID detection requires a deployed
+build. A successful local test only checks the development path. Test a valid
+submission in Preview before release and check that the message reaches the inbox.
 
 ## Scripts
 
@@ -29,12 +41,13 @@ On `ng serve` the form shows its error state with an e-mail fallback.
 npm run build      # production build → dist/daniel-vagner-dev/browser
 npm test           # unit tests (Vitest)
 npm run check:api  # type-check the serverless function
+node --test test/contact.test.mjs  # check message delivery with an in-memory mail transport
 ```
 
 ## Structure
 
 - `src/app/layout`: header (navigation, CZ/EN switch, mobile menu) and footer
-- `src/app/sections`: hero with the VS Code demo, tech strip, services, iPhone assembly scene, case studies, process, about, contact
+- `src/app/sections`: animated illustration, VS Code demo, tech strip, services, iOS and Android assembly scene, case studies, process, about, contact
 - `src/app/core`: language and reduced-motion services, scroll reveal directive
 - `src/app/i18n`: all copy, one file per section
 - `public/images`: project screenshots and profile photo (WebP)
@@ -47,16 +60,31 @@ Build settings live in `vercel.json` (Angular framework preset, output `dist/dan
 
 ## Nebunny
 
-The approved Nebunny preview is served by a separate standalone root component
-without changing the portfolio. Its screenshots and icon live in
-`public/nebunny-media`.
+The portfolio and the Nebunny preview load separate standalone root components.
+The screenshots, icon, dubbed trailers and captions live in `public/nebunny-media`.
 
 - `/nebunny` — game presentation, screenshot gallery and on-demand 30-second trailer (Czech and English narration and captions)
-- `/nebunny/privacy-policy` — draft privacy policy
+- `/nebunny/privacy-policy` — privacy policy for the game, site and support
 - `/nebunny/terms` — draft terms of use
 - `/nebunny/support` — support contact
 
 Append `?lang=en` for English or `?lang=cs` for Czech. Vercel rewrites these
 paths to the SPA entry point and preserves the existing portfolio and contact API.
 The preview remains non-indexable and excludes Vercel Analytics and Speed Insights.
-The legal drafts must be finalized before store submission.
+The policy also supports `?lang=de` and `?lang=es`. Without a language parameter
+it uses the browser language with an English fallback. German and Spanish links to
+support and terms open the English versions.
+
+### Before submitting Nebunny to stores
+
+- Check the final Android and iOS builds on device, including first launch,
+  store connection before purchase, purchase and restore. Verify Unity SDKs,
+  diagnostics, analytics, permissions and network traffic against all four texts
+  and the store privacy disclosures.
+- Link the policy from the game and both store listings. Check parental gates,
+  the adult support channel and any required parental consent separately. Review
+  GDPR, COPPA, provider agreements and transfer safeguards for the release markets.
+- Document access controls and deletion procedures. Remove routine support threads
+  from Gmail including sent and archived copies within six months of resolution.
+  This is manual. Handle children's data promptly as described in the policy.
+- Finalize the draft terms of use and check all published links.

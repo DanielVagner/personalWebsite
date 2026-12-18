@@ -1,4 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
+import { checkBotId } from 'botid/server';
 import nodemailer, { type Transporter } from 'nodemailer';
 
 /** Upper bounds keep a single request from producing a huge e-mail. */
@@ -10,7 +11,7 @@ const LIMITS = {
   text: 5000,
 } as const;
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_RE = /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/;
 
 /** Browsers send an Origin header; requests from other sites are refused. */
 const ALLOWED_ORIGIN = /^https:\/\/(www\.)?daniel-vagner\.dev$|^https:\/\/[a-z0-9-]+\.vercel\.app$|^http:\/\/localhost(:\d+)?$/;
@@ -22,13 +23,24 @@ const ALLOWED_ORIGIN = /^https:\/\/(www\.)?daniel-vagner\.dev$|^https:\/\/[a-z0-
  */
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX = 5;
-const hits = new Map<string, number[]>();
+const hits = new Map<string, { times: number[]; expiry: NodeJS.Timeout }>();
 
 function rateLimited(ip: string, now = Date.now()): boolean {
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < RATE_WINDOW_MS);
+  const previous = hits.get(ip);
+  if (previous) clearTimeout(previous.expiry);
+  const recent = (previous?.times ?? []).filter((t) => now - t < RATE_WINDOW_MS);
   recent.push(now);
-  hits.set(ip, recent);
-  if (hits.size > 1000) hits.clear();
+  // Expire the IP even if this visitor never submits another request.
+  const expiry = setTimeout(() => hits.delete(ip), RATE_WINDOW_MS);
+  expiry.unref();
+  hits.set(ip, { times: recent.slice(-RATE_MAX), expiry });
+  if (hits.size > 1000) {
+    const oldest = hits.keys().next().value;
+    if (oldest !== undefined) {
+      clearTimeout(hits.get(oldest)?.expiry);
+      hits.delete(oldest);
+    }
+  }
   return recent.length > RATE_MAX;
 }
 
@@ -82,7 +94,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   const origin = req.headers?.origin;
-  if (origin && !ALLOWED_ORIGIN.test(origin)) {
+  if (origin && (!ALLOWED_ORIGIN.test(origin) || origin.split('://')[1] !== req.headers.host)) {
     return res.status(403).json({ error: 'Forbidden' });
   }
 
@@ -101,20 +113,36 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(200).json({ success: true });
   }
 
-  const name = line(body.name, LIMITS.name);
+  const support = body.source === 'nebunny-support';
+  const topic = support ? line(body.topic, LIMITS.option) : '';
+  const name = support ? '' : line(body.name, LIMITS.name);
   const email = field(body.email, LIMITS.email);
-  const company = line(body.company, LIMITS.company);
-  const projectType = line(body.projectType, LIMITS.option);
-  const deadline = line(body.deadline, LIMITS.option);
+  const company = support ? '' : line(body.company, LIMITS.company);
+  const projectType = support ? '' : line(body.projectType, LIMITS.option);
+  const deadline = support ? '' : line(body.deadline, LIMITS.option);
   const language = line(body.language, LIMITS.option);
   // `message` is the older plain-text payload; `description` comes from the project brief form.
   const description = field(body.description, LIMITS.text) || field(body.message, LIMITS.text);
 
-  if (!name || !email || !description) {
+  if (!(support ? topic : name) || !email || !description) {
     return res.status(400).json({ error: 'Missing required fields' });
   }
   if (!EMAIL_RE.test(email)) {
     return res.status(400).json({ error: 'Invalid email' });
+  }
+
+  try {
+    const verification = await checkBotId({
+      developmentOptions: {
+        isDevelopment: process.env.VERCEL_ENV
+          ? process.env.VERCEL_ENV === 'development'
+          : process.env.NODE_ENV !== 'production',
+      },
+      advancedOptions: { headers: req.headers, checkLevel: 'basic' },
+    });
+    if (verification.isBot) return res.status(403).json({ error: 'Forbidden' });
+  } catch {
+    return res.status(503).json({ error: 'Verification unavailable' });
   }
 
   const user = process.env.EMAIL_USER;
@@ -125,6 +153,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   const details: [string, string][] = [
+    ['Téma', topic],
     ['Jméno', name],
     ['E-mail', email],
     ['Firma', company],
@@ -133,9 +162,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     ['Jazyk webu', language],
   ].filter((row): row is [string, string] => Boolean(row[1]));
 
-  const text = [...details.map(([label, value]) => `${label}: ${value}`), '', 'Popis projektu:', description].join(
-    '\n',
-  );
+  const text = [
+    ...details.map(([label, value]) => `${label}: ${value}`),
+    '',
+    support ? 'Zpráva' : 'Popis projektu:',
+    description,
+  ].join('\n');
 
   const html = `
     <table cellpadding="4" style="border-collapse:collapse;font-family:sans-serif;font-size:14px">
@@ -154,12 +186,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     <p style="font-family:sans-serif;font-size:14px;white-space:pre-wrap">${escapeHtml(description)}</p>
   `;
 
-  const subject = headerSafe(`Poptávka: ${projectType || 'projekt'} – ${name}`);
+  const subject = support ? 'Nebunny support' : headerSafe(`Poptávka: ${projectType || 'projekt'} – ${name}`);
 
   try {
     await mailer(user, pass).sendMail({
       // Fixed sender name: the visitor cannot make a message from this account look like it came from someone else.
-      from: { name: 'daniel-vagner.dev – poptávka', address: user },
+      from: { name: support ? 'Nebunny – podpora' : 'daniel-vagner.dev – poptávka', address: user },
       to: user,
       replyTo: { name: headerSafe(name), address: email },
       subject,
@@ -168,9 +200,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     });
 
     return res.status(200).json({ success: true });
-  } catch (err: unknown) {
-    // Details stay in the server log; the visitor only learns that sending failed.
-    console.error('Email error:', err instanceof Error ? err.message : err);
+  } catch {
+    // SMTP errors can contain the visitor's address.
+    console.error('Email delivery failed');
     return res.status(500).json({ error: 'Failed to send' });
   }
 }

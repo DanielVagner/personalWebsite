@@ -9,7 +9,10 @@ import {
   inject,
   signal,
   viewChild,
+  viewChildren,
 } from '@angular/core';
+import { MatButton, MatIconButton } from '@angular/material/button';
+import { MatMenuModule } from '@angular/material/menu';
 import { AnalyticsService } from '../../core/analytics.service';
 import { LanguageService } from '../../core/language.service';
 import { MotionService } from '../../core/motion.service';
@@ -36,6 +39,7 @@ const SHORT_QUERY = '(max-height: 420px)';
 
 @Component({
   selector: 'app-assembly',
+  imports: [MatButton, MatIconButton, MatMenuModule],
   templateUrl: './assembly.html',
   styleUrl: './assembly.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -63,6 +67,18 @@ export class Assembly {
   private readonly stage = viewChild.required<ElementRef<HTMLElement>>('stage');
   private readonly slot = viewChild.required<ElementRef<HTMLElement>>('slot');
 
+  private readonly snaps = viewChildren<ElementRef<HTMLElement>>('snap');
+
+  protected goToStep(index: number): void {
+    const snap = this.snaps()[index];
+    if (!snap) return;
+
+    // The pinned phone and copy animate in CSS. Move the scroll position immediately
+    // so another click before the next scroll frame starts from the selected step.
+    snap.nativeElement.scrollIntoView({ block: 'start', behavior: 'instant' });
+    this.scrollProgress.set(index / (this.stepCount() - 1));
+  }
+
   private readonly scrollProgress = signal(0);
   protected readonly deviceScale = signal(1);
 
@@ -74,12 +90,15 @@ export class Assembly {
    * template make one short scroll land on the next step.
    */
   protected readonly step = computed(() =>
-    this.isStatic() ? this.stepCount() - 1 : stepFromProgress(this.scrollProgress(), this.stepCount()),
+    this.isStatic()
+      ? this.stepCount() - 1
+      : stepFromProgress(this.scrollProgress(), this.stepCount()),
   );
   private readonly isLast = computed(() => this.step() === this.stepCount() - 1);
-  protected readonly phone = computed(() => phoneTransform(phoneStateAtStep(this.step(), this.stepCount())));
+  protected readonly phone = computed(() =>
+    phoneTransform(phoneStateAtStep(this.step(), this.stepCount())),
+  );
   protected readonly glow = computed(() => (this.isLast() ? 1 : 0));
-  protected readonly bar = computed(() => `scaleX(${this.step() / Math.max(1, this.stepCount() - 1)})`);
   protected readonly layers = computed(() =>
     Array.from({ length: LAYER_COUNT }, (_, i) => {
       const s = layerStateAtStep(this.step(), i + 1);

@@ -14,7 +14,7 @@ export interface HeroText {
 
 export const HERO_TEXT: Translated<HeroText> = {
   cs: {
-    kicker: 'Daniel Vágner · vývojář na volné noze',
+    kicker: 'Daniel Vágner',
     titleLine1: 'Aplikace na míru.',
     titleLine2: 'Od nápadu po spuštění.',
     subtitle:
@@ -26,7 +26,7 @@ export const HERO_TEXT: Translated<HeroText> = {
     badgeSub: 'Od rozhraní po kód.',
   },
   en: {
-    kicker: 'Daniel Vágner · freelance developer',
+    kicker: 'Daniel Vágner',
     titleLine1: 'Apps built to last.',
     titleLine2: 'From idea to launch.',
     subtitle:

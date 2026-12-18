@@ -37,6 +37,8 @@ export interface AssemblyText {
   eyebrow: string;
   heading: string;
   stepsLabel: string;
+  previous: string;
+  next: string;
   steps: AssemblyStep[];
   phoneLabel: string;
   mock: AssemblyMockText;
@@ -46,6 +48,8 @@ export const ASSEMBLY_TEXT: Translated<AssemblyText> = {
   cs: {
     sectionLabel: 'Jak vzniká obrazovka aplikace',
     eyebrow: 'Krok za krokem',
+    previous: 'Předchozí krok',
+    next: 'Další krok',
     heading: 'Na detailech záleží.',
     stepsLabel: 'Postup od záměru po spuštění',
     steps: [
@@ -108,6 +112,8 @@ export const ASSEMBLY_TEXT: Translated<AssemblyText> = {
   en: {
     sectionLabel: 'How an app screen comes together',
     eyebrow: 'Step by step',
+    previous: 'Previous step',
+    next: 'Next step',
     heading: 'Built detail by detail.',
     stepsLabel: 'Steps from intent to launch',
     steps: [

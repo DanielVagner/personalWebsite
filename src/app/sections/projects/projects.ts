@@ -1,3 +1,5 @@
+import { MatRipple } from '@angular/material/core';
+import { MatCard } from '@angular/material/card';
 import { ChangeDetectionStrategy, Component, DOCUMENT, computed, inject, signal } from '@angular/core';
 
 import { AnalyticsService } from '../../core/analytics.service';
@@ -10,7 +12,7 @@ import { ProjectPreview } from './project-preview/project-preview';
 
 @Component({
   selector: 'app-projects',
-  imports: [RevealDirective, ProjectPreview, ProjectDialog],
+  imports: [MatCard, MatRipple, RevealDirective, ProjectPreview, ProjectDialog],
   templateUrl: './projects.html',
   styleUrl: './projects.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

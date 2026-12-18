@@ -1,3 +1,5 @@
+import { HeroArt } from './hero-art';
+import { MatButton } from '@angular/material/button';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { AnalyticsService } from '../../core/analytics.service';
 import { LanguageService } from '../../core/language.service';
@@ -7,7 +9,7 @@ import { VscodeWindow } from './vscode-window/vscode-window';
 
 @Component({
   selector: 'app-hero',
-  imports: [VscodeWindow, LogoMark],
+  imports: [HeroArt, MatButton, VscodeWindow, LogoMark],
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

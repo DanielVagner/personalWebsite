@@ -10,7 +10,6 @@
   background: map.get($project-themes, 'slate');
 
   @include project-theme-backgrounds;
-  @include project-glow;
 }
 
 .stage {
@@ -32,7 +31,7 @@ img {
   border-radius: 10px;
   background: #fff;
   box-shadow:
-    0 30px 60px rgba(0, 0, 0, 0.35),
+    0 30px 60px rgb(22 29 50 / 18%),
     0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
@@ -53,7 +52,7 @@ img {
   justify-content: center;
   border-radius: 12px;
   background: #fff;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 30px 60px rgb(22 29 50 / 18%);
 
   img {
     object-fit: contain;
@@ -69,7 +68,7 @@ img {
 .phone {
   min-width: 0;
   border-radius: 14px;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 24px 48px rgb(22 29 50 / 18%);
 }
 
 /* ── Card variant: fixed height, tilted, peeking from the bottom ── */
@@ -89,7 +88,7 @@ img {
     font-size: 10px;
     letter-spacing: 2.5px;
     line-height: 1.4;
-    color: rgba(255, 255, 255, 0.82);
+    color: var(--text-muted);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;

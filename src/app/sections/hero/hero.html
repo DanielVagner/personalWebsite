@@ -1,19 +1,40 @@
 <section id="top" class="hero" aria-labelledby="hero-title">
-  <div class="hero__bg" aria-hidden="true"><div class="hero__glow"></div></div>
-
   <div class="container hero__inner">
-    <p class="hero__kicker fade" style="--d: 50ms">{{ t().kicker }}</p>
-    <h1 id="hero-title" class="h hero__title fade" style="--d: 150ms">
-      {{ t().titleLine1 }}<br />
-      <span class="grad">{{ t().titleLine2 }}</span>
-    </h1>
-    <p class="hero__subtitle fade" style="--d: 300ms">{{ t().subtitle }}</p>
+    <div class="hero__intro">
+      <div class="hero__copy">
+        <p class="hero__kicker fade" style="--d: 50ms">
+          <img src="/images/daniel-vagner.webp" alt="" width="42" height="42" />{{ t().kicker }}
+        </p>
+        <h1 id="hero-title" class="h hero__title fade" style="--d: 150ms">
+          {{ t().titleLine1 }}<br />
+          <span class="accent">{{ t().titleLine2 }}</span>
+        </h1>
+        <p class="hero__subtitle fade" style="--d: 300ms">{{ t().subtitle }}</p>
 
-    <div class="hero__actions fade" style="--d: 450ms">
-      <a class="btn btn--primary btn--lg" href="#contact" (click)="analytics.track('cta_click', { location: 'hero' })">{{ t().ctaPrimary }}</a>
-      <a class="btn btn--ghost btn--lg" href="#projects">{{ t().ctaSecondary }}</a>
+        <div class="hero__actions fade" style="--d: 450ms">
+          <a
+            matButton="filled"
+            class="btn btn--lg"
+            href="#contact"
+            (click)="analytics.track('cta_click', { location: 'hero' })"
+            >{{ t().ctaPrimary
+            }}<svg
+              class="end-icon"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+          ></a>
+          <a matButton="outlined" class="btn btn--lg" href="#projects">{{ t().ctaSecondary }}</a>
+        </div>
+      </div>
+      <app-hero-art class="fade" style="--d: 250ms" />
     </div>
-
     <div class="hero__scroll fade" style="--d: 600ms" aria-hidden="true">
       <span class="hero__mouse"><span class="hero__wheel"></span></span>
       {{ t().scroll }}

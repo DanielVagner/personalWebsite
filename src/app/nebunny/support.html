@@ -1,0 +1,69 @@
+@let labels = t();
+@let sending = status() === 'sending';
+<div role="status">
+  @if (status() === 'sent') {
+    <p>{{ labels.sent }}</p>
+  }
+</div>
+@if (status() === 'sent') {
+  <button type="button" matButton="tonal" (click)="reset()">{{ labels.again }}</button>
+} @else {
+  <form [formRoot]="support" [attr.aria-busy]="sending">
+    <input
+      class="sr-only"
+      aria-hidden="true"
+      tabindex="-1"
+      autocomplete="off"
+      [formField]="support.hpField"
+    />
+    <div class="row">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>{{ labels.topic }}</mat-label>
+        <mat-select [formField]="support.topic">
+          @for (topic of topics; track topic) {
+            <mat-option [value]="topic">{{ labels.topics[topic] }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>{{ labels.email }}</mat-label>
+        <input
+          matInput
+          type="email"
+          autocomplete="email"
+          [formField]="support.email"
+          [readOnly]="sending"
+        />
+        <mat-error>{{ labels.invalidEmail }}</mat-error>
+      </mat-form-field>
+    </div>
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>{{ labels.message }}</mat-label>
+      <textarea matInput rows="5" [formField]="support.message" [readOnly]="sending"></textarea>
+      <mat-hint>{{ labels.hint }}</mat-hint>
+      <mat-error>{{ labels.emptyMessage }}</mat-error>
+    </mat-form-field>
+    <p class="privacy">
+      {{ labels.retention }}
+      <a
+        [href]="'/nebunny/privacy-policy?lang=' + lang() + '#support'"
+        target="_blank"
+        rel="noopener"
+        >{{ labels.privacy }}</a
+      >
+    </p>
+    @if (problem()) {
+      <p role="alert">{{ problem() }}</p>
+    }
+    <div class="actions">
+      @if (status() === 'local') {
+        <a matButton="filled" [href]="mailto()">{{ labels.fallback }}</a>
+      } @else {
+        <button matButton="filled" type="submit" [disabled]="sending">
+          {{ sending ? labels.sending : labels.submit }}
+        </button>
+        <a matButton [href]="mailto()">{{ labels.fallback }}</a>
+      }
+    </div>
+  </form>
+}

@@ -31,17 +31,6 @@ $stack-bp: 900px;
 .about__photo {
   position: relative;
 
-  // Soft blue glow behind the portrait.
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 8% 0 -4%;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, rgba(127, 162, 255, 0.16), transparent);
-    filter: blur(24px);
-    pointer-events: none;
-  }
-
   img {
     position: relative;
     width: 100%;
@@ -50,9 +39,6 @@ $stack-bp: 900px;
     object-fit: cover;
     object-position: 50% 30%;
     border-radius: var(--radius-lg);
-    border: 1px solid var(--line-strong);
-    background: #0f1116;
-    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
   }
 }
 
@@ -64,7 +50,7 @@ $stack-bp: 900px;
   padding: 4px;
   border-radius: 15px;
   background: var(--surface);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--mat-sys-level1);
 }
 
 .about__content {
@@ -84,7 +70,7 @@ $stack-bp: 900px;
   max-width: 640px;
   font-size: 17px;
   line-height: 1.7;
-  color: #c2c6d0;
+  color: var(--text);
 }
 
 .about__body {
@@ -140,4 +126,3 @@ $stack-bp: 900px;
   line-height: 1.4;
   color: var(--text-dim);
 }
-

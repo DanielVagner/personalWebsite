@@ -33,13 +33,13 @@
   flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--card);
   cursor: pointer;
 
   &:hover {
-    border-color: rgba(119, 145, 255, 0.3);
+    border-color: var(--accent);
   }
 
   @include motion {
@@ -80,17 +80,15 @@
 
 .head {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 16px;
+  align-items: center;
+  gap: 16px;
   min-width: 0;
 }
 
 .title {
   flex: 1 1 14ch;
   min-width: 0;
-  font-size: 22px;
+  font-size: clamp(22px,2vw,28px);
   line-height: 1.25;
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
@@ -119,9 +117,12 @@
 
 .more {
   flex: 0 0 auto;
-  font-size: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   color: var(--link);
-  white-space: nowrap;
 
   @include motion {
     transition: transform 0.3s var(--ease-out);
@@ -134,7 +135,8 @@
 
 .type {
   margin: 0;
-  font-size: 13px;
+  font-size: 14px;
+  order: -1;
   color: var(--text-muted);
 }
 

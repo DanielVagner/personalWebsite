@@ -1,10 +1,10 @@
 @use 'mixins' as *;
 
 // VS Code Dark+ chrome
-$bg: #1e1e1e;
-$side: #252526;
-$tab: #2d2d2d;
-$line: #3c3c3c;
+$bg: #151c31;
+$side: #1e263e;
+$tab: #28314a;
+$line: #364160;
 $fg: #cccccc;
 
 :host {
@@ -13,6 +13,8 @@ $fg: #cccccc;
 }
 
 .vs {
+  --accent: #315de5;
+  color-scheme: dark;
   --lh: 19px;
   --code-size: 12.5px;
   --rows: 17;
@@ -23,9 +25,7 @@ $fg: #cccccc;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--radius);
   background: $bg;
-  box-shadow:
-    0 50px 140px rgba(0, 0, 0, 0.7),
-    0 0 0 1px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--mat-sys-level2);
   color: $fg;
   font-family:
     system-ui,
@@ -70,7 +70,7 @@ $fg: #cccccc;
   gap: 10px;
   height: 34px;
   padding-left: 12px;
-  background: #2c2c2e;
+  background: #242e4a;
 }
 
 .vs-lights {
@@ -128,9 +128,9 @@ $fg: #cccccc;
   height: 22px;
   padding: 0 10px;
   overflow: hidden;
-  border: 1px solid #4a4a4c;
+  border: 1px solid #45506b;
   border-radius: 6px;
-  background: #232325;
+  background: #151c31;
   font-size: 12px;
 
   svg {
@@ -171,7 +171,7 @@ $fg: #cccccc;
   display: none;
   flex-direction: column;
   justify-content: space-between;
-  background: #333333;
+  background: #28314a;
 
   @include up($bp-md) {
     display: flex;
@@ -187,7 +187,7 @@ $fg: #cccccc;
   padding: 0;
   border: 0;
   background: transparent;
-  color: #858585;
+  color: #9aa7bf;
   cursor: pointer;
 
   &:hover,
@@ -204,7 +204,7 @@ $fg: #cccccc;
   cursor: default;
 
   &:hover {
-    color: #858585;
+    color: #9aa7bf;
   }
 }
 
@@ -411,7 +411,7 @@ $fg: #cccccc;
   border: 0;
   border-right: 1px solid $side;
   background: $tab;
-  color: #969696;
+  color: #adb9d1;
   white-space: nowrap;
   cursor: pointer;
 
@@ -607,7 +607,7 @@ $fg: #cccccc;
   right: 0;
   left: 0;
   height: var(--lh);
-  border: 2px solid #282828;
+  border: 2px solid #29324a;
 }
 
 .vs-gutter {
@@ -623,7 +623,7 @@ $fg: #cccccc;
   min-width: 42px;
   padding: 0 var(--gut-r) 0 var(--gut-l);
   background: $bg;
-  color: #858585;
+  color: #9aa7bf;
   text-align: right;
   user-select: none;
 
@@ -754,7 +754,7 @@ $fg: #cccccc;
   height: 35px;
   padding: 0 14px;
   overflow: hidden;
-  color: #969696;
+  color: #adb9d1;
   font-size: 11px;
   letter-spacing: 0.02em;
   white-space: nowrap;

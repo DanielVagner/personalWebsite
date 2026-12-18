@@ -1,3 +1,7 @@
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInput } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButton } from '@angular/material/button';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -75,7 +79,7 @@ function composeMessage(data: Brief, labels: ContactText, options: ContactText, 
 
 @Component({
   selector: 'app-contact',
-  imports: [FormField, FormRoot, RevealDirective, LogoMark],
+  imports: [MatButton, MatFormFieldModule, MatInput, MatSelectModule, FormField, FormRoot, RevealDirective, LogoMark],
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

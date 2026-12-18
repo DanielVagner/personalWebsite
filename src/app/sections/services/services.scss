@@ -47,7 +47,7 @@
   width: 100%;
   min-width: 0;
   padding: 34px 28px;
-  background: linear-gradient(130deg, #14171f, #0b0d12);
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
 
@@ -70,11 +70,25 @@
 .card__icon {
   display: flex;
   align-items: center;
-  height: 34px;
+  justify-content: center;
+  height: 58px;
+  width: 64px;
+  background: var(--tint);
+  border-radius: 18px;
+  .grid__cell:nth-child(2) & {
+    background: #cff5e8;
+    color: #006c55;
+    border-radius: 50%;
+  }
+  .grid__cell:nth-child(3) & {
+    background: #ffecbb;
+    color: #774a04;
+    border-radius: 30px 12px;
+  }
   margin-bottom: 26px;
-  font-size: 28px;
+  font-size: 22px;
   line-height: 1;
-  color: #819dff;
+  color: var(--accent);
 
   svg {
     width: 20px;
@@ -87,7 +101,7 @@
   top: 38px;
   right: 26px;
   font-size: 12px;
-  color: #6b7387;
+  color: var(--text-dim);
 }
 
 .card__title {
@@ -100,7 +114,7 @@
   margin: 0;
   font-size: 15px;
   line-height: 1.8;
-  color: #999eab;
+  color: var(--text-muted);
 }
 
 .card__points {
@@ -116,7 +130,7 @@
     padding-left: 22px;
     font-size: 14px;
     line-height: 1.55;
-    color: #c4c8d2;
+    color: var(--text);
 
     // short accent dash as the marker
     &::before {

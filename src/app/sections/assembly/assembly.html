@@ -4,7 +4,7 @@
   @if (!isStatic()) {
     <!-- One snap point per step: a short scroll lands exactly on the next step. -->
     @for (s of tx.steps; track $index) {
-      <span class="asm__snap" aria-hidden="true" [style.--i]="$index"></span>
+      <span #snap class="asm__snap" aria-hidden="true" [style.--i]="$index"></span>
     }
   }
   <div #stage class="asm__stage">
@@ -50,13 +50,45 @@
               <p class="asm__fade asm__text" [class.is-active]="$index === step()">{{ s.text }}</p>
             }
           </div>
-          <ol class="asm__steps" aria-hidden="true">
-            @for (s of tx.steps; track $index) {
-              <li class="mono asm__step" [class.is-active]="$index === step()" [attr.aria-current]="$index === step() ? 'step' : null">
-                <span class="asm__dot" aria-hidden="true"></span>{{ s.name }}
-              </li>
-            }
-          </ol>
+          <div class="asm__steps" role="group" [attr.aria-label]="tx.stepsLabel">
+            <button
+              type="button"
+              matIconButton
+              [attr.aria-label]="tx.previous"
+              [disabled]="step() === 0"
+              (click)="goToStep(step() - 1)"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" /></svg>
+            </button>
+            <button matButton="tonal" type="button" [matMenuTriggerFor]="stepsMenu">
+              <span class="asm__current" aria-live="polite">
+                <span class="asm__index">{{ step() + 1 }} / {{ tx.steps.length }}</span>
+                {{ tx.steps[step()].name }}
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </button>
+            <mat-menu #stepsMenu="matMenu" class="assembly-menu">
+              @for (s of tx.steps; track $index) {
+                <button
+                  mat-menu-item
+                  type="button"
+                  (click)="goToStep($index)"
+                  [attr.aria-current]="$index === step() ? 'step' : null"
+                >
+                  <span class="asm__index">{{ $index + 1 }}</span> {{ s.name }}
+                </button>
+              }
+            </mat-menu>
+            <button
+              type="button"
+              matIconButton
+              [attr.aria-label]="tx.next"
+              [disabled]="step() === tx.steps.length - 1"
+              (click)="goToStep(step() + 1)"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+            </button>
+          </div>
         }
       </div>
 
@@ -64,13 +96,26 @@
         <div class="asm__device" [style.--device-scale]="deviceScale()">
           <div class="asm__glow" aria-hidden="true" [style.opacity]="glow()"></div>
 
-          <div class="ph" role="img" [class.ph--android]="platform() === 'android'" [attr.aria-label]="tx.phoneLabel" [style.transform]="phone()">
+          <div
+            class="ph"
+            role="img"
+            [class.ph--android]="platform() === 'android'"
+            [attr.aria-label]="tx.phoneLabel"
+            [style.transform]="phone()"
+          >
             <div class="ph__shell"></div>
             <div class="ph__screen"></div>
             <div class="ph__island"></div>
-            <div class="mono ph__status"><span>{{ m.time }}</span><span>{{ m.signal }}</span></div>
+            <div class="mono ph__status">
+              <span>{{ m.time }}</span
+              ><span>{{ m.signal }}</span>
+            </div>
 
-            <div class="ly ly--1" [style.transform]="layers()[0].transform" [style.opacity]="layers()[0].opacity">
+            <div
+              class="ly ly--1"
+              [style.transform]="layers()[0].transform"
+              [style.opacity]="layers()[0].opacity"
+            >
               <div class="ly1__top">
                 <span class="ly1__brand">{{ m.brand }}</span>
                 <span class="ly1__avatar">{{ m.avatar }}</span>
@@ -80,10 +125,31 @@
               <div class="ly1__sub">{{ m.subtitle }}</div>
             </div>
 
-            <div class="ly ly--2" [style.transform]="layers()[1].transform" [style.opacity]="layers()[1].opacity">
-              <div class="ly2__head"><span>{{ m.goalLabel }}</span><span>{{ m.more }}</span></div>
-              <svg class="ly2__ring" width="104" height="104" viewBox="0 0 104 104" aria-hidden="true" focusable="false">
-                <circle cx="52" cy="52" r="42" fill="none" stroke="rgba(168,189,255,.15)" stroke-width="9" />
+            <div
+              class="ly ly--2"
+              [style.transform]="layers()[1].transform"
+              [style.opacity]="layers()[1].opacity"
+            >
+              <div class="ly2__head">
+                <span>{{ m.goalLabel }}</span
+                ><span>{{ m.more }}</span>
+              </div>
+              <svg
+                class="ly2__ring"
+                width="104"
+                height="104"
+                viewBox="0 0 104 104"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <circle
+                  cx="52"
+                  cy="52"
+                  r="42"
+                  fill="none"
+                  stroke="rgba(168,189,255,.15)"
+                  stroke-width="9"
+                />
                 <circle
                   cx="52"
                   cy="52"
@@ -95,31 +161,86 @@
                   stroke-dasharray="221.7 263.9"
                   transform="rotate(-90 52 52)"
                 />
-                <text x="52" y="56" text-anchor="middle" font-size="22" font-weight="700" fill="#EEF2FA">{{ m.ringValue }}</text>
-                <text x="52" y="70" text-anchor="middle" font-size="7.5" fill="#8D99AF">{{ m.ringSub }}</text>
+                <text
+                  x="52"
+                  y="56"
+                  text-anchor="middle"
+                  font-size="22"
+                  font-weight="700"
+                  fill="#EEF2FA"
+                >
+                  {{ m.ringValue }}
+                </text>
+                <text x="52" y="70" text-anchor="middle" font-size="7.5" fill="#8D99AF">
+                  {{ m.ringSub }}
+                </text>
               </svg>
               <div class="ly2__foot">{{ m.goalProgress }}</div>
             </div>
 
-            <div class="ly ly--3" [style.transform]="layers()[2].transform" [style.opacity]="layers()[2].opacity">
+            <div
+              class="ly ly--3"
+              [style.transform]="layers()[2].transform"
+              [style.opacity]="layers()[2].opacity"
+            >
               <div class="ly3__card">
                 <div class="ly3__value">{{ m.statSteps }}</div>
                 <div class="ly3__label">{{ m.statStepsLabel }}</div>
               </div>
               <div class="ly3__card">
-                <div class="ly3__value">{{ m.statMinutes }}<span class="ly3__unit">&nbsp;{{ m.statMinutesUnit }}</span></div>
+                <div class="ly3__value">
+                  {{ m.statMinutes }}<span class="ly3__unit">&nbsp;{{ m.statMinutesUnit }}</span>
+                </div>
                 <div class="ly3__label">{{ m.statMinutesLabel }}</div>
               </div>
             </div>
 
-            <div class="ly ly--4" [style.transform]="layers()[3].transform" [style.opacity]="layers()[3].opacity">
-              <span>{{ m.cta }}</span><span class="ly4__icon">{{ m.ctaIcon }}</span>
+            <div
+              class="ly ly--4"
+              [style.transform]="layers()[3].transform"
+              [style.opacity]="layers()[3].opacity"
+            >
+              <span>{{ m.cta }}</span
+              ><span class="ly4__icon">{{ m.ctaIcon }}</span>
             </div>
 
-            <div class="ly ly--5" [style.transform]="layers()[4].transform" [style.opacity]="layers()[4].opacity">
+            <div
+              class="ly ly--5"
+              [style.transform]="layers()[4].transform"
+              [style.opacity]="layers()[4].opacity"
+            >
               @for (tab of m.tabs; track $index) {
                 <span class="ly5__tab" [class.is-active]="$first">
-                  <span class="ly5__icon ly5__icon--{{ $index }}"></span>{{ tab }}
+                  <span class="ly5__icon">
+                    <svg
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      @switch ($index) {
+                        @case (0) {
+                          <path
+                            fill="currentColor"
+                            d="M3 10 12 3l9 7v9a2 2 0 0 1-2 2h-4v-8H9v8H5a2 2 0 0 1-2-2Z"
+                          />
+                        }
+                        @case (1) {
+                          <path d="M2 12h5l3-9 4 18 3-9h5" />
+                        }
+                        @case (2) {
+                          <path d="M4 20v-6m8 6V5m8 15V9" stroke-width="3.5" />
+                        }
+                        @case (3) {
+                          <circle cx="12" cy="7.5" r="4" />
+                          <path d="M4 21v-1a8 6 0 0 1 16 0v1Z" />
+                        }
+                      }
+                    </svg> </span
+                  >{{ tab }}
                 </span>
               }
             </div>
@@ -130,7 +251,7 @@
             @for (p of platforms; track p) {
               <button
                 type="button"
-                class="mono asm__platform"
+                class="asm__platform"
                 [class.is-active]="platform() === p"
                 [attr.aria-pressed]="platform() === p"
                 (click)="selectPlatform(p)"
@@ -142,13 +263,5 @@
         </div>
       </div>
     </div>
-
-    @if (!isStatic()) {
-      <div class="asm__progress container" aria-hidden="true">
-        <span class="mono">{{ tx.steps[0].name }}</span>
-        <span class="asm__track"><span class="asm__bar" [style.transform]="bar()"></span></span>
-        <span class="mono">{{ tx.steps[tx.steps.length - 1].name }}</span>
-      </div>
-    }
   </div>
 </section>

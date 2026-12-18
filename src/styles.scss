@@ -1,36 +1,85 @@
 @use 'mixins' as *;
+@use '@fontsource-variable/manrope/wght.css';
+@use '@angular/material' as mat;
 
-/* ── Design tokens ─────────────────────────────────────────── */
-:root {
-  color-scheme: dark;
+html {
+  color-scheme: light dark;
+  &[data-mode='light'] {
+    color-scheme: light;
+  }
+  &[data-mode='dark'] {
+    color-scheme: dark;
+  }
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        theme-type: color-scheme,
+      ),
+      typography: (
+        plain-family: 'Inter Variable',
+        brand-family: 'Manrope Variable',
+        medium-weight: 580,
+      ),
+      density: 0,
+    )
+  );
+  @include mat.theme-overrides(
+    (
+      primary: light-dark(#284fe4, #adc3ff),
+      on-primary: light-dark(white, #10245b),
+      primary-container: light-dark(#dce5ff, #273c72),
+      on-primary-container: light-dark(#153aa9, #dce5ff),
+      secondary-container: light-dark(#e4e9fa, #344064),
+      on-secondary-container: light-dark(#1d2b52, #e5eaff),
+      surface: light-dark(#fafbff, #0e111a),
+      surface-container-low: light-dark(#f0f3fc, #141926),
+      surface-container: light-dark(#e9eefb, #1f2638),
+      surface-container-high: light-dark(#e0e6f5, #303a53),
+      surface-container-lowest: light-dark(white, #1d2434),
+      on-surface: light-dark(#161d32, #eef1fc),
+      on-surface-variant: light-dark(#485168, #bcc5db),
+      outline: light-dark(#757d91, #8996b6),
+      outline-variant: light-dark(#d6dcec, #343e55),
+    )
+  );
+  @include mat.button-overrides(
+    (
+      filled-container-height: 44px,
+      outlined-container-height: 44px,
+      filled-label-text-tracking: 0,
+      outlined-label-text-tracking: 0,
+      text-label-text-tracking: 0,
+      outlined-outline-color: light-dark(#9daedb, #7086b8),
+    )
+  );
 
-  --bg: #08090d;
-  --surface: #15171c;
-  --surface-alt: #111318;
-  --card: #202329;
-  --card-hover: #262a31;
-  --text: #f0f1f5;
-  --text-muted: #a0a4ae;
-  --text-dim: #8d92a0;
-  --accent: #0071e3;
-  --accent-hover: #0066cc;
-  --accent-light: #a8bdff;
-  --link: #3d9bff;
-  --focus: #3d9bff;
-  --line: rgba(255, 255, 255, 0.07);
-  --line-strong: rgba(255, 255, 255, 0.12);
-
-  --grad-text: linear-gradient(95deg, #dce5ff 0%, #a8bdff 45%, #7fa2ff 100%);
-
-  --font-sans: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --bg: var(--mat-sys-surface);
+  --surface: var(--mat-sys-surface-container-low);
+  --surface-alt: var(--mat-sys-surface-container);
+  --card: var(--mat-sys-surface-container-lowest);
+  --card-hover: var(--mat-sys-surface-container-high);
+  --text: var(--mat-sys-on-surface);
+  --text-muted: var(--mat-sys-on-surface-variant);
+  --text-dim: light-dark(#5a667f, #a3aec9);
+  --accent: var(--mat-sys-primary);
+  --accent-light: var(--mat-sys-primary);
+  --tint: var(--mat-sys-primary-container);
+  --link: var(--accent);
+  --focus: var(--accent);
+  --line: var(--mat-sys-outline-variant);
+  --line-strong: var(--mat-sys-outline);
+  --display: 'Manrope Variable', 'Inter Variable', sans-serif;
+  --font-sans:
+    'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --container: 1268px;
+  --container: 1240px;
   --gutter: clamp(16px, 5vw, 86px);
   --header-h: 72px;
   --radius-sm: 6px;
-  --radius: 14px;
-  --radius-lg: 18px;
+  --radius: 20px;
+  --radius-lg: 28px;
   --ease-out: cubic-bezier(0.16, 0.84, 0.24, 1);
 }
 
@@ -58,9 +107,26 @@ html {
   }
 }
 
+// Material blocks clicks while the menu scales in. Fade this picker in at its
+// final size so even a quick selection hits the intended step.
+.mat-mdc-menu-panel.assembly-menu:not(.mat-menu-panel-exit-animation) {
+  animation: none;
+  @include motion {
+    transition: opacity 100ms ease-out;
+    @starting-style {
+      opacity: 0;
+    }
+  }
+}
+
+// Keep the animationend event that releases the backdrop before the next click.
+.mat-mdc-menu-panel.assembly-menu.mat-menu-panel-exit-animation {
+  animation-delay: 0s;
+  animation-duration: 1ms;
+}
+
 body {
   margin: 0;
-  min-width: 320px;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
@@ -76,6 +142,11 @@ svg,
 video {
   display: block;
   max-width: 100%;
+}
+
+// Material centers a 24px SVG inside a 10px arrow container.
+mat-select svg {
+  max-width: none;
 }
 
 a {
@@ -104,7 +175,7 @@ p {
 }
 
 ::selection {
-  background: rgba(0, 113, 227, 0.45);
+  background: var(--tint);
 }
 
 /* ── Layout helpers ────────────────────────────────────────── */
@@ -123,50 +194,43 @@ p {
   background: var(--surface);
 }
 
-/* Section heading pattern: eyebrow, two-line title (second line muted), intro */
-.section-head {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
-  text-align: center;
-}
-
-.section-head__muted {
-  color: var(--text-dim);
-}
-
-.section-intro {
-  margin: 26px 0 0 auto;
-  max-width: 430px;
-  font-size: 16px;
-  line-height: 1.7;
-  color: var(--text-muted);
-  text-align: right;
-
-  @include down($bp-md) {
-    margin-inline: auto;
-    text-align: center;
+.section-top {
+  display: grid;
+  align-items: end;
+  gap: 20px 6%;
+  @include up(900px) {
+    grid-template-columns: 1.35fr 1fr;
   }
 }
 
-/* ── Typography ────────────────────────────────────────────── */
+.section-head {
+  display: grid;
+  gap: 16px;
+}
+
+.section-head__muted,
+.accent {
+  color: var(--accent);
+}
+
+.section-intro {
+  margin: 0;
+  max-width: 520px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
 .h {
   margin: 0;
-  font-weight: 650;
-  letter-spacing: -0.035em;
+  font-family: var(--display);
+  font-weight: 680;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
 }
 
 .h2 {
-  font-size: clamp(36px, 4.6vw, 66px);
-  line-height: 1.05;
-}
-
-.grad {
-  background: var(--grad-text);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 1.12;
 }
 
 .mono {
@@ -174,69 +238,81 @@ p {
 }
 
 .eyebrow {
-  font-size: 12px;
-  letter-spacing: 2px;
+  font-size: 14px;
   font-weight: 600;
-  color: #a6acba;
-  text-transform: uppercase;
+  color: var(--accent);
 }
 
 .muted {
   color: var(--text-muted);
 }
 
-/* ── Buttons & links ───────────────────────────────────────── */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 12px 22px;
-  border: 1px solid transparent;
-  border-radius: 999px;
+.btn.btn--lg {
+  min-height: 52px;
+  padding-inline: 24px;
   font-size: 15px;
-  font-weight: 500;
-  line-height: 1.2;
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
+}
 
-  @include motion {
-    transition:
-      transform 0.3s var(--ease-out),
-      background-color 0.25s,
-      border-color 0.25s;
+.btn svg,
+.btn .spinner {
+  display: inline-block;
+  vertical-align: middle;
+  margin-inline-end: 8px;
+}
 
+.btn .end-icon {
+  margin: 0 0 0 10px;
+  transition: transform 230ms var(--ease-out);
+}
+
+.btn:hover .end-icon {
+  transform: translateX(3px);
+}
+
+@include motion {
+  .btn {
+    transition: transform 0.25s var(--ease-out);
     &:hover {
       transform: translateY(-2px);
     }
   }
 }
 
-.btn--primary {
-  background: var(--accent);
-  color: #fff;
+.langs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 32px;
+  background: var(--surface-alt);
+}
 
-  &:hover {
-    background: var(--accent-hover);
+.langs button[matButton] {
+  min-width: 40px;
+  height: 34px;
+  font-size: 12px;
+  padding: 0;
+  color: var(--text-muted);
+  &[aria-pressed='true'] {
+    background: light-dark(white, #3c5083);
+    color: light-dark(var(--accent), white);
+    box-shadow: var(--mat-sys-level1);
   }
 }
 
-.btn--ghost {
-  background: transparent;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+  font: 760 clamp(15px, 1.5vw, 19px)/1.2 var(--display);
+  letter-spacing: -0.035em;
   color: var(--text);
-  border-color: var(--line-strong);
-
-  &:hover {
-    border-color: rgba(168, 189, 255, 0.45);
+  app-logo-mark,
+  .tld {
+    color: var(--accent);
   }
-}
-
-.btn--lg {
-  min-height: 52px;
-  padding: 16px 28px;
-  font-size: 16px;
 }
 
 .link {
@@ -251,12 +327,12 @@ p {
 .tag {
   display: inline-flex;
   align-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   padding: 5px 9px;
   font-size: 12px;
   line-height: 1.3;
-  color: #a9aebb;
+  color: var(--text-muted);
 }
 
 /* ── Scroll reveal (driven by appReveal directive) ─────────── */
@@ -297,7 +373,7 @@ p {
   padding: 10px 16px;
   border-radius: 8px;
   background: var(--accent);
-  color: #fff;
+  color: var(--mat-sys-on-primary);
   text-decoration: none;
   transform: translateY(-150%);
 

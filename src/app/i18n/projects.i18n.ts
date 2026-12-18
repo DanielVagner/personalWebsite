@@ -58,7 +58,6 @@ export interface ProjectsText {
   title: string;
   titleMuted: string;
   intro: string;
-  caseStudy: string;
   openSuffix: string;
   tagsLabel: string;
   dialog: {
@@ -163,11 +162,10 @@ export const PROJECTS_TEXT: Translated<ProjectsText> = {
     title: 'Různé produkty.',
     titleMuted: 'Stejná pečlivost.',
     intro: 'Aplikace pro zdraví mozku, koncerty a vstupenky, zdravotnické přístroje, řízení výroby, nakupování online i počítačové vidění – a k tomu firemní web. Na mobilu, na webu i na desktopu.',
-    caseStudy: 'Případová studie',
-    openSuffix: ' – otevřít případovou studii',
+    openSuffix: ' – otevřít detail projektu',
     tagsLabel: 'Použité technologie',
     dialog: {
-      close: 'Zavřít případovou studii',
+      close: 'Zavřít detail projektu',
       brief: 'Zadání',
       solution: 'Řešení',
       role: 'Moje role',
@@ -341,11 +339,10 @@ export const PROJECTS_TEXT: Translated<ProjectsText> = {
     title: 'Different products.',
     titleMuted: 'Same level of care.',
     intro: 'Brain health, concerts and ticketing, medical devices, ERP and manufacturing, online shopping, computer vision and a company website – on mobile, web and desktop.',
-    caseStudy: 'Case study',
-    openSuffix: ' – open case study',
+    openSuffix: ' – open project details',
     tagsLabel: 'Technologies used',
     dialog: {
-      close: 'Close case study',
+      close: 'Close project details',
       brief: 'The brief',
       solution: 'The solution',
       role: 'My role',

@@ -16,7 +16,7 @@ $stack: 900px;
   position: relative;
   height: calc(100vh + 5 * var(--step-h));
   height: calc(100svh + 5 * var(--step-h));
-  background: #05070b;
+  background: var(--bg);
 
   @include down($stack) {
     --step-h: 50vh;
@@ -42,11 +42,7 @@ $stack: 900px;
   height: 100vh;
   height: 100svh;
   overflow: hidden;
-  background: radial-gradient(ellipse at 68% 50%, #13213a 0%, #0a0f18 45%, #05070b 80%);
-
-  @include down($stack) {
-    background: radial-gradient(ellipse at 50% 68%, #13213a 0%, #0a0f18 45%, #05070b 80%);
-  }
+  background: var(--bg);
 
   // Very short viewports (max-height: 420px) switch to the static layout in assembly.ts,
   // so this floor never makes the pinned stage taller than the screen.
@@ -59,8 +55,8 @@ $stack: 900px;
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(123, 156, 213, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(123, 156, 213, 0.04) 1px, transparent 1px);
+    linear-gradient(rgba(40, 79, 228, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(40, 79, 228, 0.09) 1px, transparent 1px);
   background-size: 64px 64px;
   -webkit-mask-image: radial-gradient(ellipse at 68% 50%, #000, transparent 72%);
   mask-image: radial-gradient(ellipse at 68% 50%, #000, transparent 72%);
@@ -78,16 +74,16 @@ $stack: 900px;
   align-items: center;
   justify-content: space-between;
   gap: 40px;
-  padding-top: var(--header-h);
-  padding-bottom: 88px;
+  padding-top: calc(var(--header-h) + 24px);
+  padding-bottom: 24px;
 
   @include down($stack) {
     flex-direction: column;
     align-items: stretch;
     justify-content: flex-start;
-    gap: 8px;
+    gap: 18px;
     padding-top: calc(var(--header-h) + 20px);
-    padding-bottom: 48px;
+    padding-bottom: 18px;
   }
 }
 
@@ -180,7 +176,7 @@ $stack: 900px;
   margin: 0;
   font-size: 16px;
   line-height: 1.8;
-  color: #a8b4d0;
+  color: var(--text-muted);
 
   @include down($stack) {
     font-size: 15px;
@@ -189,53 +185,60 @@ $stack: 900px;
 }
 
 .asm__steps {
-  list-style: none;
-  margin: 26px 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  justify-content: start;
-  gap: 14px 28px;
-
-  // No room when stacked; the changing title shows the step.
-  @include down($stack) {
-    display: none;
-  }
-}
-
-.asm__step {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
-  color: #7a8ba8;
-
-  &.is-active {
-    color: #b1c6ff;
+  margin-top: 24px;
+  @include down($stack) {
+    margin-top: 10px;
   }
 
-  @include motion {
-    transition: color 0.3s;
+  button[matIconButton] {
+    display: grid;
+    place-items: center;
+    background: var(--surface-alt);
+    padding: 0;
+    &:enabled {
+      color: var(--accent);
+    }
+    &:disabled {
+      opacity: 0.55;
+    }
+  }
+  svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 }
 
-.asm__dot {
-  flex: none;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #3c4d69;
-
-  .is-active > & {
-    background: #a4bfff;
-    box-shadow: 0 0 12px rgba(127, 157, 228, 0.5);
+.asm__current {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr auto;
+  width: 150px;
+  @include down(360px) {
+    width: 132px;
   }
-
-  @include motion {
-    transition:
-      background-color 0.3s,
-      box-shadow 0.3s;
-  }
+  gap: 8px;
+  letter-spacing: 0;
+}
+.asm__index {
+  display: inline-block;
+  min-width: 26px;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  font-weight: 650;
+}
+button[mat-menu-item] {
+  min-width: 180px;
+}
+button[aria-current='step'] {
+  background: var(--tint);
 }
 
 /* ── Phone slot (scaled to the space it gets) ──────────────── */
@@ -273,50 +276,11 @@ $stack: 900px;
   width: 420px;
   height: 420px;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(127, 157, 228, 0.22), transparent);
+  background: var(--tint);
   will-change: opacity;
 
   @include motion {
     transition: opacity 0.9s ease;
-  }
-}
-
-/* ── Progress line ─────────────────────────────────────────── */
-.asm__progress {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 34px;
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  font-size: 10px;
-  line-height: 1;
-  color: #8597b5;
-
-  @include down($stack) {
-    bottom: 22px;
-    gap: 14px;
-  }
-}
-
-.asm__track {
-  position: relative;
-  flex: 1;
-  min-width: 0;
-  height: 1px;
-  background: rgba(84, 113, 155, 0.25);
-}
-
-.asm__bar {
-  position: absolute;
-  inset: 0;
-  background: #8bacff;
-  transform-origin: left center;
-  will-change: transform;
-
-  @include motion {
-    transition: transform 0.6s var(--ease-out);
   }
 }
 
@@ -342,7 +306,7 @@ $stack: 900px;
   background: linear-gradient(120deg, #abb1bb, #323945 22%, #929cab 50%, #29303a 75%, #8d949f);
   box-shadow:
     inset 0 0 0 4px #1a202a,
-    0 35px 70px rgba(0, 0, 0, 0.6),
+    0 22px 40px rgb(22 29 50 / 18%),
     0 0 90px rgba(143, 174, 255, 0.08);
 }
 
@@ -472,7 +436,7 @@ $stack: 900px;
   align-items: center;
   border-radius: 18px;
   border: 1px solid rgba(143, 174, 255, 0.18);
-  background: linear-gradient(140deg, #1c2b47, #121c30);
+  background: #202e4b;
 }
 
 .ly2__head {
@@ -552,16 +516,17 @@ $stack: 900px;
 
 .ly--5 {
   transition-delay: 0.15s;
-  top: 524px;
-  height: 34px;
+  top: 518px;
+  height: 44px;
   display: flex;
   justify-content: space-around;
   align-items: center;
   border-radius: 10px;
   background: #0e1219;
   box-shadow: none;
-  font-size: 7.5px;
-  color: #6b7a94;
+  font-size: 8.5px;
+  font-weight: 550;
+  color: #a4afc4;
 }
 
 .ly5__tab {
@@ -576,22 +541,13 @@ $stack: 900px;
 }
 
 .ly5__icon {
-  box-sizing: border-box;
-  width: 12px;
-  height: 12px;
-  border: 1.6px solid currentColor;
-
-  &--0 {
-    border-radius: 3px;
-  }
-
-  &--1,
-  &--3 {
-    border-radius: 50%;
-  }
-
-  &--2 {
-    border-width: 0 0 1.6px 1.6px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 21px;
+  svg {
+    width: 17px;
+    height: 17px;
   }
 }
 
@@ -661,7 +617,7 @@ $stack: 900px;
   font-weight: 500;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #8597b5;
+  color: var(--text-muted);
 }
 
 .asm__item-line {
@@ -672,7 +628,7 @@ $stack: 900px;
   margin: 6px 0 0;
   font-size: 15px;
   line-height: 1.7;
-  color: #a8b4d0;
+  color: var(--text-muted);
 }
 
 /* Short phones: keep heading, text and phone inside one screen. */
@@ -736,7 +692,7 @@ $stack: 900px;
   padding: 4px;
   border: 1px solid rgba(168, 189, 255, 0.18);
   border-radius: 999px;
-  background: rgba(10, 15, 24, 0.8);
+  background: var(--surface-alt);
 }
 
 .asm__platform {
@@ -746,18 +702,18 @@ $stack: 900px;
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: #8597b5;
+  color: var(--text-muted);
   font-size: 13px;
   letter-spacing: 0.5px;
   cursor: pointer;
 
   &:hover {
-    color: #dce5ff;
+    color: var(--accent);
   }
 
   &.is-active {
-    background: #a8bdff;
-    color: #0d1730;
+    background: var(--accent);
+    color: var(--mat-sys-on-primary);
     font-weight: 600;
   }
 
@@ -843,7 +799,7 @@ $stack: 900px;
   }
 
   .ly5__tab.is-active .ly5__icon {
-    width: 26px;
+    width: 38px;
     border-radius: 999px;
     border-color: transparent;
     background: rgba(168, 189, 255, 0.28);

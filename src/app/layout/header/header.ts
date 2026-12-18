@@ -1,3 +1,5 @@
+import { ThemeSwitch } from '../../shared/theme-switch';
+import { MatButton, MatIconButton } from '@angular/material/button';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -25,7 +27,7 @@ const HEADER_OFFSET = 80;
 
 @Component({
   selector: 'app-header',
-  imports: [LogoMark, NgTemplateOutlet],
+  imports: [ThemeSwitch, MatButton, MatIconButton, LogoMark, NgTemplateOutlet],
   templateUrl: './header.html',
   styleUrl: './header.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

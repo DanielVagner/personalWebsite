@@ -6,7 +6,7 @@
   (pointerdown)="onPointerDown($event)"
   (click)="onClick($event)"
 >
-  <button type="button" class="close" [attr.aria-label]="t().dialog.close" (click)="close()">
+  <button type="button" matIconButton class="close" [attr.aria-label]="t().dialog.close" (click)="close()">
     <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
     </svg>
@@ -69,7 +69,7 @@
           <p class="cta__title">{{ t().dialog.ctaTitle }}</p>
           <p class="cta__text">{{ t().dialog.ctaText }}</p>
         </div>
-        <a class="btn btn--primary btn--lg cta__btn" href="#contact" (click)="goToContact($event)">
+        <a matButton="filled" class="btn btn--lg cta__btn" href="#contact" (click)="goToContact($event)">
           {{ t().dialog.ctaButton }} <span aria-hidden="true">→</span>
         </a>
       </footer>

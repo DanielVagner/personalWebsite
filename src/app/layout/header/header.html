@@ -3,7 +3,8 @@
     <a class="brand" href="#top" [attr.aria-label]="t().homeLabel" (click)="close()">
       <app-logo-mark [size]="34" />
       <span class="brand__text">
-        <span class="brand__name">{{ t().brandName }}</span><span class="brand__tld mono">{{ t().brandTld }}</span>
+        <span class="brand__name">{{ t().brandName }}</span
+        ><span class="tld">{{ t().brandTld }}</span>
       </span>
     </a>
 
@@ -11,7 +12,12 @@
       <ul class="nav__list" role="list">
         @for (item of t().items; track item.id) {
           <li>
-            <a class="nav__link" [href]="'#' + item.id" [attr.aria-current]="active() === item.id ? 'true' : null">
+            <a
+              matButton
+              class="nav__link"
+              [href]="'#' + item.id"
+              [attr.aria-current]="active() === item.id ? 'true' : null"
+            >
               {{ item.label }}
             </a>
           </li>
@@ -20,16 +26,24 @@
     </nav>
 
     <div class="bar__actions">
+      <app-theme-switch [lang]="lang()" />
       <!-- On phones the language switch lives in the menu footer instead. -->
       <div class="bar__lang">
         <ng-container *ngTemplateOutlet="langSwitch" />
       </div>
 
-      <a class="btn btn--primary bar__cta" href="#contact" (click)="trackCta('header'); close()">{{ t().cta }}</a>
+      <a
+        matButton="filled"
+        class="btn bar__cta"
+        href="#contact"
+        (click)="trackCta('header'); close()"
+        >{{ t().cta }}</a
+      >
 
       <button
         #toggle
         type="button"
+        matIconButton
         class="burger"
         aria-controls="site-menu"
         [attr.aria-expanded]="open()"
@@ -70,15 +84,41 @@
     </nav>
 
     <div class="menu__foot">
-      <a class="btn btn--primary btn--lg menu__cta" href="#contact" (click)="trackCta('mobile_menu'); close()">
+      <a
+        matButton="filled"
+        class="btn btn--lg menu__cta"
+        href="#contact"
+        (click)="trackCta('mobile_menu'); close()"
+      >
         {{ t().cta }}
-        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <svg
+          viewBox="0 0 20 20"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
           <path d="M4 10h12M11 5l5 5-5 5" />
         </svg>
       </a>
       <div class="menu__meta">
         <a class="menu__mail" [href]="'mailto:' + email">
-          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <svg
+            viewBox="0 0 20 20"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
             <rect x="2.5" y="4.5" width="15" height="11" rx="2" />
             <path d="m3 5.5 7 5.5 7-5.5" />
           </svg>
@@ -91,11 +131,11 @@
 </header>
 
 <ng-template #langSwitch>
-  <div class="lang" role="group" [attr.aria-label]="t().langGroup">
+  <div class="langs" role="group" [attr.aria-label]="t().langGroup">
     @for (opt of t().langs; track opt.code) {
       <button
         type="button"
-        class="lang__btn"
+        matButton
         [attr.aria-pressed]="lang() === opt.code"
         (click)="setLang(opt.code)"
       >
