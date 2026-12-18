@@ -392,6 +392,9 @@ p {
   }
 }
 // Keep the app shell steady while Nebunny page content changes.
+html:has(app-root.nebunny) {
+  view-transition-name: none;
+}
 ::view-transition {
   pointer-events: none;
 }
