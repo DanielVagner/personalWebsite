@@ -1,0 +1,41 @@
+<header class="bar"><div class="container bar-inner">
+  <a class="brand" [href]="link()"><app-logo-mark [size]="30" /><span>Daniel Vágner<span class="mono tld">.dev</span></span><span class="divider"></span><span class="product">Nebunny</span></a>
+  <nav aria-label="Nebunny"><a [href]="link()">{{ t().explore }}</a><a [href]="link('privacy-policy')">{{ t().privacy }}</a><a [href]="link('support')">{{ t().support }}</a></nav>
+  <div class="langs"><button (click)="setLang('cs')" [class.active]="lang() === 'cs'" [attr.aria-pressed]="lang() === 'cs'">CZ</button><button (click)="setLang('en')" [class.active]="lang() === 'en'" [attr.aria-pressed]="lang() === 'en'">EN</button></div>
+</div></header>
+@if (!page) {
+  <main>
+    <section class="hero container">
+      <div class="hero-copy"><div class="eyebrow game-id"><span class="dot"></span> Nebunny · {{ t().footer }}</div>
+      <h1 class="h">{{ t().title }}<br><span class="grad">{{ t().headline }}</span></h1>
+      <p>{{ t().description }}</p>
+      <div class="actions"><a href="#game" class="btn btn--primary btn--lg">{{ t().explore }} <span aria-hidden="true">↓</span></a><a [href]="link('privacy-policy')" class="btn btn--ghost btn--lg">{{ t().privacy }}</a></div>
+      </div>
+      <div class="hero-visual"><div class="orbit o1"></div><div class="orbit o2"></div><img class="icon" src="/nebunny-media/icon.png" alt="Nebunny, rabbit in a space helmet"><div class="spark s1">✦</div><div class="spark s2">✧</div><div class="spark s3">✦</div></div>
+    </section>
+    <section class="container stats">@for (feature of t().features; track feature[0]) {<div><strong>{{ feature[0] }}</strong><span>{{ feature[1] }}</span></div>}</section>
+    <section class="section container" id="game">
+      <div class="section-heading"><h2 class="h h2">{{ t().planets }}</h2><p>{{ t().planetsDesc }}</p></div>
+      <div class="gallery">
+        <div class="gallery-main"><img [src]="'/nebunny-media/world-' + screenshots[selected()] + '.png'" [alt]="t().gallery[selected()]"><div class="gallery-overlay"><h3>{{ t().gallery[selected()] }}</h3><div class="arrows"><button (click)="move(-1)" aria-label="Previous screenshot">←</button><button (click)="move(1)" aria-label="Next screenshot">→</button></div></div></div>
+        <div class="thumbs">@for (i of screenshots; track i) {<button (click)="selected.set(i - 1)" [class.chosen]="selected() === i - 1" [attr.aria-label]="t().gallery[i - 1]"><img [src]="'/nebunny-media/world-' + i + '.png'" alt=""></button>}</div>
+      </div>
+    </section>
+    <section class="section family"><div class="container family-inner"><div><h2 class="h h2">{{ t().family }}</h2><p>{{ t().familyDesc }}</p></div><div class="trailer-card"><span class="trailer-mark" aria-hidden="true">▷</span><div><h3>{{ t().trailer }}</h3><p>{{ t().trailerNote }}</p></div></div></div></section>
+    <section class="section container parents"><div><h2 class="h h2">{{ t().legal }}</h2><p>{{ t().legalDesc }}</p></div><div class="legal-links"><a [href]="link('privacy-policy')">{{ t().privacy }} <span>↗</span></a><a [href]="link('terms')">{{ t().terms }} <span>↗</span></a><a [href]="link('support')">{{ t().support }} <span>↗</span></a></div></section>
+  </main>
+} @else {
+  <main class="container legal-page">
+    <a class="back link" [href]="link()">← {{ t().back }}</a>
+    @if (page === 'privacy-policy') {
+      <p class="eyebrow">Nebunny</p><h1 class="h h2">{{ t().privacyTitle }}</h1><p class="notice">{{ t().preview }}</p><p>{{ t().privacyIntro }}</p>
+      @for (item of t().privacyItems; track item[0]) {<article><h2>{{ item[0] }}</h2><p>{{ item[1] }}</p></article>}
+      <a class="btn btn--ghost" [href]="link('support')">{{ t().support }}</a>
+    } @else if (page === 'terms') {
+      <h1 class="h h2">{{ t().termsTitle }}</h1><p class="notice">{{ t().preview }}</p><p>{{ t().termsIntro }}</p>
+    } @else {
+      <h1 class="h h2">{{ t().supportTitle }}</h1><p>{{ t().supportIntro }}</p><a class="btn btn--primary" href="mailto:danielvagner05@gmail.com?subject=Nebunny%20support">{{ t().contact }}</a>
+    }
+  </main>
+}
+<footer class="container foot"><div class="foot-brand"><img src="/nebunny-media/icon.png" alt=""><div><strong>Nebunny</strong><small>{{ t().footer }}</small></div></div><div><a [href]="link('privacy-policy')">{{ t().privacy }}</a><a [href]="link('terms')">{{ t().terms }}</a><a [href]="link('support')">{{ t().support }}</a><a href="/">{{ t().portfolio }}</a></div></footer>

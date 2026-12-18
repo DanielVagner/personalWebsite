@@ -44,3 +44,19 @@ npm run check:api  # type-check the serverless function
 
 Vercel deploys every push: `main` goes to production, other branches get preview URLs.
 Build settings live in `vercel.json` (Angular framework preset, output `dist/daniel-vagner-dev/browser`, SPA fallback, `/cv` redirects to `/`).
+
+## Nebunny
+
+The approved Nebunny preview is served by a separate standalone root component
+without changing the portfolio. Its screenshots and icon live in
+`public/nebunny-media`.
+
+- `/nebunny` — game presentation and screenshot gallery
+- `/nebunny/privacy-policy` — draft privacy policy
+- `/nebunny/terms` — draft terms of use
+- `/nebunny/support` — support contact
+
+Append `?lang=en` for English or `?lang=cs` for Czech. Vercel rewrites these
+paths to the SPA entry point and preserves the existing portfolio and contact API.
+The preview remains non-indexable and excludes Vercel Analytics and Speed Insights.
+The legal drafts must be finalized before store submission.
