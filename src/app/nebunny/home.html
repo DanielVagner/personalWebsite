@@ -1,0 +1,126 @@
+<main>
+  <section class="hero container">
+    <div class="hero-copy">
+      <div class="eyebrow game-id">Nebunny · {{ state.t().footer }}</div>
+      <h1 class="h">
+        {{ state.t().title }}<br /><span class="accent">{{ state.t().headline }}</span>
+      </h1>
+      <p>{{ state.t().description }}</p>
+      <div class="actions">
+        <a
+          [href]="state.home() + '#trailer'"
+          (click)="state.playTrailer(player)"
+          matButton="filled"
+          class="btn btn--lg"
+          ><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M7 4v16l13-8Z" /></svg
+          >{{ state.t().trailer }}</a
+        ><a [href]="state.home() + '#game'" matButton="outlined" class="btn btn--lg"
+          >{{ state.t().explore }} <span aria-hidden="true">↓</span></a
+        ><a [routerLink]="state.routeLink('privacy-policy')" matButton class="btn privacy">{{
+          state.t().privacy
+        }}</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="orbit o1">
+        <span class="spark s1"></span>
+        <span class="spark s2"></span>
+      </div>
+      <div class="orbit o2">
+        <span class="spark s3"></span>
+      </div>
+      <img class="icon" src="/nebunny-media/icon.png" alt="" width="512" height="512" />
+    </div>
+  </section>
+  <section class="container">
+    <div class="stats">
+      @for (feature of state.t().features; track feature[0]) {
+        <div>
+          <strong>{{ feature[0] }}</strong
+          ><span>{{ feature[1] }}</span>
+        </div>
+      }
+    </div>
+  </section>
+  <section class="section container" id="game">
+    <div class="section-top" appReveal>
+      <h2 class="h h2">{{ state.t().planets }}</h2>
+      <p class="section-intro">{{ state.t().planetsDesc }}</p>
+    </div>
+    <div class="gallery" appReveal>
+      <div class="gallery-main">
+        <img
+          [src]="'/nebunny-media/world-' + state.screenshots[state.selected()] + '.png'"
+          [alt]="state.t().gallery[state.selected()]"
+        />
+        <div class="gallery-overlay">
+          <h3 aria-live="polite">{{ state.t().gallery[state.selected()] }}</h3>
+          <div class="arrows">
+            <button
+              matIconButton
+              (click)="state.move(-1)"
+              [attr.aria-label]="state.lang() === 'cs' ? 'Předchozí snímek' : 'Previous screenshot'"
+            >
+              ←</button
+            ><button
+              matIconButton
+              (click)="state.move(1)"
+              [attr.aria-label]="state.lang() === 'cs' ? 'Další snímek' : 'Next screenshot'"
+            >
+              →
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="thumbs">
+        @for (i of state.screenshots; track i) {
+          <button
+            (click)="state.selected.set(i - 1)"
+            [attr.aria-pressed]="state.selected() === i - 1"
+            [attr.aria-label]="state.t().gallery[i - 1]"
+          >
+            <img [src]="'/nebunny-media/world-' + i + '.png'" alt="" />
+          </button>
+        }
+      </div>
+    </div>
+  </section>
+  <section class="section family">
+    <div class="container family-inner" appReveal>
+      <div>
+        <h2 class="h h2">{{ state.t().family }}</h2>
+        <p>{{ state.t().familyDesc }}</p>
+      </div>
+      <video
+        #player
+        id="trailer"
+        controls
+        playsinline
+        preload="none"
+        poster="/nebunny-media/feature.png"
+        [attr.aria-label]="state.t().trailer"
+        [src]="'/nebunny-media/trailer-' + state.lang() + '.mp4'"
+      >
+        <track
+          kind="captions"
+          [srclang]="state.lang()"
+          [label]="state.lang() === 'cs' ? 'Čeština' : 'English'"
+          [src]="'/nebunny-media/trailer-' + state.lang() + '.vtt'"
+        />
+        <a [href]="'/nebunny-media/trailer-' + state.lang() + '.mp4'">{{ state.t().trailer }}</a>
+      </video>
+    </div>
+  </section>
+  <section class="section container parents" appReveal>
+    <div>
+      <h2 class="h h2">{{ state.t().legal }}</h2>
+      <p>{{ state.t().legalDesc }}</p>
+    </div>
+    <div class="legal-links">
+      <a [routerLink]="state.routeLink('privacy-policy')">{{ state.t().privacy }} <span>↗</span></a
+      ><a [routerLink]="state.routeLink('terms')">{{ state.t().terms }} <span>↗</span></a
+      ><a [routerLink]="state.routeLink('support')">{{ state.t().support }} <span>↗</span></a>
+    </div>
+  </section>
+</main>

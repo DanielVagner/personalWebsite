@@ -62,6 +62,10 @@ Build settings live in `vercel.json` (Angular framework preset, output `dist/dan
 
 The portfolio and the Nebunny preview load separate standalone root components.
 The screenshots, icon, dubbed trailers and captions live in `public/nebunny-media`.
+Nebunny uses Angular Router with lazy-loaded home, privacy, terms and support
+components. The header and footer stay mounted. Router View Transitions provide
+a short content crossfade, with reduced-motion support. The router restores scroll
+positions on back/forward navigation and supports direct fragment links.
 
 - `/nebunny` — game presentation, screenshot gallery and on-demand 30-second trailer (Czech and English narration and captions)
 - `/nebunny/privacy-policy` — privacy policy for the game, site and support

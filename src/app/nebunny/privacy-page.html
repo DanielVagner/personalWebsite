@@ -1,0 +1,46 @@
+<main class="container legal-state.page">
+  <a matButton class="back" [routerLink]="state.routeLink()">← {{ state.t().back }}</a>
+  @let policyText = policy();
+  <p class="eyebrow">
+    Nebunny · <time [attr.datetime]="updated">{{ policyText.updated }}</time>
+  </p>
+  <h1 class="h h2">{{ policyText.title }}</h1>
+  <section class="kids">
+    <h2>{{ policyText.kids }}</h2>
+    <p>{{ policyText.summary }}</p>
+  </section>
+  <article id="contact">
+    <h2>{{ policyText.controller }}</h2>
+    <p>{{ policyText.introduction }}</p>
+    <address>
+      <strong>{{ operator.name }}</strong>
+      <span>{{ policyText.registration }}</span>
+      <span>{{ operator.address }}, {{ policyText.country }}</span>
+      <a [href]="'mailto:' + operator.email + '?subject=Nebunny%20support'">{{ operator.email }}</a>
+    </address>
+  </article>
+  <nav class="contents" [attr.aria-label]="policyText.contents">
+    @for (item of policyText.sections; track item.id) {
+      <a [href]="state.home() + '#' + item.id">{{ item.title }}</a>
+    }
+  </nav>
+  @for (item of policyText.sections; track item.id) {
+    <article [id]="item.id">
+      <h2>{{ item.title }}</h2>
+      @for (paragraph of item.paragraphs; track $index) {
+        <p>{{ paragraph }}</p>
+      }
+      @if (item.links) {
+        <div class="sources">
+          @for (source of item.links; track source[1]) {
+            <a [href]="source[1]" referrerpolicy="no-referrer">{{ source[0] }}</a>
+          }
+        </div>
+      }
+    </article>
+  }
+  <a matButton="outlined" class="btn" [routerLink]="state.routeLink('support')">{{
+    state.t().support
+  }}</a>
+  <a matButton class="btn" [href]="state.home() + '#contact'">{{ policyText.back }}</a>
+</main>

@@ -1,18 +1,21 @@
 import { ThemeSwitch } from '../shared/theme-switch';
-import { RevealDirective } from '../core/reveal.directive';
-import { MatButton, MatIconButton } from '@angular/material/button';
+import { MatButton } from '@angular/material/button';
 import {
-  afterNextRender,
+  ViewEncapsulation,
   ChangeDetectionStrategy,
   Component,
   computed,
   signal,
   inject,
+  afterNextRender,
+  Injector,
 } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { LogoMark } from '../shared/logo-mark';
-import { operator, privacy, privacyUpdated, PolicyLanguage } from './privacy';
-import { NebunnySupport } from './support';
+import type { PolicyLanguage } from './privacy';
+import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { protectContact } from '../core/contact-protection';
 
 const copy = {
   cs: {
@@ -130,50 +133,83 @@ const policyNavigation = {
 
 @Component({
   selector: 'app-root',
-  imports: [ThemeSwitch, RevealDirective, MatButton, MatIconButton, LogoMark, NebunnySupport],
+  imports: [ThemeSwitch, MatButton, LogoMark, RouterLink, RouterOutlet],
   templateUrl: './nebunny.html',
   styleUrl: './nebunny.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  host: { class: 'nebunny' },
 })
 export class Nebunny {
-  protected readonly page = location.pathname.split('/').filter(Boolean)[1] ?? '';
-  protected readonly isPolicy = this.page === 'privacy-policy';
-  protected readonly languages = this.isPolicy ? languages : languages.slice(0, 2);
+  private readonly route = signal(location.pathname);
+  get page(): string {
+    return this.route().split('/').filter(Boolean)[1] ?? '';
+  }
+  private readonly router = inject(Router);
+  private readonly injector = inject(Injector);
+  get isPolicy(): boolean {
+    return this.page === 'privacy-policy';
+  }
+  get languages() {
+    return this.isPolicy ? languages : languages.slice(0, 2);
+  }
   private readonly requested = new URLSearchParams(location.search).get('lang');
-  protected readonly locale = signal<PolicyLanguage>(
+  readonly locale = signal<PolicyLanguage>(
     this.languages.find((item) => item.code === this.requested)?.code ??
       (this.isPolicy
         ? (languages.find((item) => item.code === navigator.language.split('-')[0])?.code ?? 'en')
         : 'cs'),
   );
-  protected readonly languageLabel = computed(
+  readonly languageLabel = computed(
     () => languages.find((item) => item.code === this.locale())!.group,
   );
-  protected readonly lang = computed(() => (this.locale() === 'cs' ? 'cs' : 'en'));
-  protected readonly t = computed(() => {
+  readonly lang = computed(() => (this.locale() === 'cs' ? 'cs' : 'en'));
+  readonly t = computed(() => {
     const locale = this.locale();
     return locale === 'de' || locale === 'es'
       ? { ...copy.en, ...policyNavigation[locale] }
       : copy[locale];
   });
-  protected readonly policy = computed(() => privacy[this.locale()]);
-  protected readonly operator = operator;
-  protected readonly updated = privacyUpdated;
-  protected readonly home = signal(location.pathname + location.search);
+  readonly home = signal(location.pathname + location.search);
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
-  protected readonly selected = signal(0);
-  protected readonly screenshots = [1, 2, 3, 4, 5, 6, 7, 8];
+  readonly selected = signal(0);
+  readonly screenshots = [1, 2, 3, 4, 5, 6, 7, 8];
 
   constructor() {
     this.meta.updateTag({ name: 'robots', content: 'noindex, follow' });
     this.updateDocument();
-    // The browser may look up a fragment before the lazy-loaded page exists.
-    if (location.hash) {
-      afterNextRender(() => {
-        document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
-      });
-    }
+    this.router.events.pipe(takeUntilDestroyed()).subscribe((event) => {
+      if (!(event instanceof NavigationEnd)) return;
+      const url = new URL(event.urlAfterRedirects, location.origin);
+      this.route.set(url.pathname);
+      const requested = url.searchParams.get('lang');
+      this.locale.set(
+        this.languages.find((item) => item.code === requested)?.code ??
+          (this.isPolicy
+            ? (languages.find((item) => item.code === navigator.language.split('-')[0])?.code ??
+              'en')
+            : 'cs'),
+      );
+      this.home.set(url.pathname + url.search);
+      this.updateDocument();
+      if (this.page === 'support') protectContact();
+    });
+  }
+  focusPage(): void {
+    if (
+      this.router.currentNavigation()?.trigger !== 'imperative' ||
+      !this.router.currentNavigation()?.previousNavigation
+    )
+      return;
+    afterNextRender(
+      () => {
+        const heading = document.querySelector<HTMLElement>('.page-outlet h1');
+        heading?.setAttribute('tabindex', '-1');
+        heading?.focus({ preventScroll: true });
+      },
+      { injector: this.injector },
+    );
   }
   private updateDocument(): void {
     document.documentElement.lang = this.locale();
@@ -181,30 +217,37 @@ export class Nebunny {
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
     this.meta.updateTag({ property: 'og:url', content: url });
     this.title.setTitle(
-      this.isPolicy ? this.policy().title + ' | Nebunny' : 'Nebunny | Daniel Vágner',
+      this.isPolicy
+        ? {
+            cs: 'Zásady ochrany soukromí',
+            en: 'Privacy policy',
+            de: 'Datenschutzerklärung',
+            es: 'Política de privacidad',
+          }[this.locale()] + ' | Nebunny'
+        : 'Nebunny | Daniel Vágner',
     );
     this.meta.updateTag({
       name: 'description',
-      content: this.isPolicy ? this.policy().summary : this.t().description,
+      content: this.t().description,
     });
   }
-  protected setLang(lang: PolicyLanguage): void {
-    this.locale.set(lang);
-    this.updateDocument();
-    const url = new URL(location.href);
-    url.searchParams.set('lang', lang);
-    history.replaceState(null, '', url);
-    this.home.set(url.pathname + url.search);
+  setLang(lang: PolicyLanguage): void {
+    const url = this.router.parseUrl(this.router.url || location.pathname);
+    url.queryParams['lang'] = lang;
+    void this.router.navigateByUrl(url, { replaceUrl: true });
   }
-  protected link(page = ''): string {
+  link(page = ''): string {
     const locale = page === 'privacy-policy' ? this.locale() : this.lang();
     return '/nebunny' + (page ? '/' + page : '') + '?lang=' + locale;
   }
-  protected playTrailer(player: HTMLVideoElement): void {
+  routeLink(page = '') {
+    return this.router.parseUrl(this.link(page));
+  }
+  playTrailer(player: HTMLVideoElement): void {
     // The anchor still leads to the native controls if the browser blocks playback.
     void player.play().catch(() => player.focus({ preventScroll: true }));
   }
-  protected move(direction: number): void {
+  move(direction: number): void {
     this.selected.update(
       (i) => (i + direction + this.screenshots.length) % this.screenshots.length,
     );

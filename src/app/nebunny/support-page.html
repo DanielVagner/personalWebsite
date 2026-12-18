@@ -1,0 +1,6 @@
+<main class="container legal-page">
+  <a matButton class="back" [routerLink]="state.routeLink()">← {{ state.t().back }}</a>
+  <h1 class="h h2">{{ state.t().supportTitle }}</h1>
+  <p>{{ state.t().supportIntro }}</p>
+  <app-nebunny-support [lang]="state.lang()" />
+</main>

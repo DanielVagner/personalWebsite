@@ -1,8 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { vi } from 'vitest';
 import { Nebunny } from './nebunny';
+import { provideRouter, Router } from '@angular/router';
+import { nebunnyRoutes } from './routes';
 
-describe('Nebunny', () => {
+describe('Nebunny', async () => {
   let fixture: ComponentFixture<Nebunny>;
   const originalUrl = location.href;
   const originalTitle = document.title;
@@ -16,10 +18,13 @@ describe('Nebunny', () => {
     ]),
   );
 
-  function render(path: string): HTMLElement {
+  async function render(path: string): Promise<HTMLElement> {
+    TestBed.configureTestingModule({ providers: [provideRouter(nebunnyRoutes)] });
     history.replaceState(null, '', path);
     fixture = TestBed.createComponent(Nebunny);
     fixture.detectChanges();
+    await TestBed.inject(Router).navigateByUrl(path);
+    await fixture.whenStable();
     return fixture.nativeElement;
   }
 
@@ -40,8 +45,8 @@ describe('Nebunny', () => {
     }
   });
 
-  it('renders the home, all gallery thumbnails and links to the subpages', () => {
-    const root = render('/nebunny?lang=en');
+  it('renders the home, all gallery thumbnails and links to the subpages', async () => {
+    const root = await render('/nebunny?lang=en');
     expect(root.querySelector('h1')?.textContent).toContain('Little bunny.');
     expect(root.querySelectorAll('.thumbs button')).toHaveLength(8);
     for (const path of ['privacy-policy', 'terms', 'support']) {
@@ -53,13 +58,15 @@ describe('Nebunny', () => {
     );
   });
 
-  it('cycles the gallery and selects a thumbnail', () => {
-    const root = render('/nebunny?lang=en');
+  it('cycles the gallery and selects a thumbnail', async () => {
+    const root = await render('/nebunny?lang=en');
     const image = root.querySelector<HTMLImageElement>('.gallery-main img')!;
     root.querySelector<HTMLButtonElement>('[aria-label="Previous screenshot"]')!.click();
+    await fixture.whenStable();
     fixture.detectChanges();
     expect(image.getAttribute('src')).toBe('/nebunny-media/world-8.png');
     root.querySelector<HTMLButtonElement>('[aria-label="Next screenshot"]')!.click();
+    await fixture.whenStable();
     fixture.detectChanges();
     expect(image.getAttribute('src')).toBe('/nebunny-media/world-1.png');
     root.querySelectorAll<HTMLButtonElement>('.thumbs button')[2].click();
@@ -67,8 +74,27 @@ describe('Nebunny', () => {
     expect(image.getAttribute('src')).toBe('/nebunny-media/world-3.png');
   });
 
-  it('loads one trailer on demand in the selected language', () => {
-    const root = render('/nebunny?lang=en');
+  it('navigates between lazy routes while keeping the header and theme control mounted', async () => {
+    const root = await render('/nebunny?lang=cs');
+    const header = root.querySelector('header');
+    const theme = root.querySelector('app-theme-switch');
+    const link = root.querySelector<HTMLAnchorElement>('nav a[href="/nebunny/support?lang=cs"]')!;
+    const click = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
+    link.dispatchEvent(click);
+    await fixture.whenStable();
+    expect(click.defaultPrevented).toBe(true);
+    expect(TestBed.inject(Router).url).toBe('/nebunny/support?lang=cs');
+    expect(root.querySelector('h1')?.textContent).toBe('Podpora Nebunny');
+    expect(root.querySelector('header')).toBe(header);
+    expect(root.querySelector('app-theme-switch')).toBe(theme);
+    await TestBed.inject(Router).navigateByUrl('/nebunny/privacy-policy?lang=de');
+    await fixture.whenStable();
+    expect(root.querySelector('h1')?.textContent).toBe('Datenschutzerklärung');
+    expect(root.querySelector('header')).toBe(header);
+  });
+
+  it('loads one trailer on demand in the selected language', async () => {
+    const root = await render('/nebunny?lang=en');
     const video = root.querySelector<HTMLVideoElement>('video#trailer')!;
     expect(root.querySelector('a[href="/nebunny?lang=en#trailer"]')).not.toBeNull();
     expect(root.querySelector('a[href="/nebunny?lang=en#game"]')).not.toBeNull();
@@ -76,18 +102,20 @@ describe('Nebunny', () => {
     expect(video.preload).toBe('none');
     expect(video.getAttribute('src')).toBe('/nebunny-media/trailer-en.mp4');
     root.querySelector<HTMLButtonElement>('.langs button')!.click();
+    await fixture.whenStable();
     fixture.detectChanges();
     expect(video.getAttribute('src')).toBe('/nebunny-media/trailer-cs.mp4');
     expect(video.querySelector('track')?.getAttribute('src')).toBe('/nebunny-media/trailer-cs.vtt');
     expect(root.querySelector('a[href="/nebunny?lang=cs#trailer"]')).not.toBeNull();
   });
 
-  it('switches language and preserves it in the URL and links', () => {
-    const root = render('/nebunny?lang=en');
+  it('switches language and preserves it in the URL and links', async () => {
+    const root = await render('/nebunny?lang=en');
     root.querySelector<HTMLButtonElement>('.langs button')!.click();
+    await fixture.whenStable();
     fixture.detectChanges();
     expect(document.documentElement.lang).toBe('cs');
-    expect(location.search).toBe('?lang=cs');
+    expect(TestBed.inject(Router).url).toBe('/nebunny?lang=cs');
     expect(root.querySelector('h1')?.textContent).toContain('Malý zajíček.');
     expect(root.querySelector('a[href="/nebunny/support?lang=cs"]')).not.toBeNull();
   });
@@ -97,13 +125,14 @@ describe('Nebunny', () => {
       .spyOn(globalThis, 'fetch')
       .mockResolvedValueOnce(new Response(null, { status: 429 }))
       .mockResolvedValueOnce(Response.json({ success: true }));
-    const root = render('/nebunny/support?lang=cs');
+    const root = await render('/nebunny/support?lang=cs');
     const submit = root.querySelector<HTMLButtonElement>('button[type=submit]')!;
     submit.click();
     await fixture.whenStable();
     expect(post).not.toHaveBeenCalled();
     expect(root.querySelectorAll('mat-error')).toHaveLength(2);
     root.querySelector<HTMLElement>('mat-select .mat-mdc-select-trigger')!.click();
+    await fixture.whenStable();
     fixture.detectChanges();
     const topics = [...document.querySelectorAll<HTMLElement>('mat-option')];
     expect(topics).toHaveLength(5);
@@ -138,6 +167,7 @@ describe('Nebunny', () => {
     });
     expect(root.querySelector('[role=status]')?.textContent).toContain('Message received');
     root.querySelector<HTMLButtonElement>('app-nebunny-support button')!.click();
+    await fixture.whenStable();
     fixture.detectChanges();
     expect(root.querySelector('textarea')?.value).toBe('');
   });
@@ -149,7 +179,7 @@ describe('Nebunny', () => {
     [500, 'couldn’t send'],
   ] as const)('keeps the message available by email after HTTP %s', async (status, explanation) => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(null, { status }));
-    const root = render('/nebunny/support?lang=en');
+    const root = await render('/nebunny/support?lang=en');
     const address = root.querySelector<HTMLInputElement>('input[type=email]')!;
     address.value = 'player@example.org';
     address.dispatchEvent(new Event('input'));
@@ -169,8 +199,8 @@ describe('Nebunny', () => {
   it.each([
     ['terms', 'Terms of use'],
     ['support', 'Nebunny support'],
-  ])('renders /nebunny/%s directly', (path, heading) => {
-    const root = render(`/nebunny/${path}?lang=en`);
+  ])('renders /nebunny/%s directly', async (path, heading) => {
+    const root = await render(`/nebunny/${path}?lang=en`);
     expect(root.querySelector('h1')?.textContent).toContain(heading);
     expect(root.querySelector('a.back')?.getAttribute('href')).toBe('/nebunny?lang=en');
     if (path === 'support') {
@@ -185,8 +215,8 @@ describe('Nebunny', () => {
     ['en', 'Privacy policy', '6 months'],
     ['de', 'Datenschutzerklärung', '6 Monate'],
     ['es', 'Política de privacidad', '6 meses'],
-  ])('publishes the full privacy policy in %s', (lang, title, retention) => {
-    const root = render('/nebunny/privacy-policy?lang=' + lang);
+  ])('publishes the full privacy policy in %s', async (lang, title, retention) => {
+    const root = await render('/nebunny/privacy-policy?lang=' + lang);
     expect(document.documentElement.lang).toBe(lang);
     expect(document.title).toContain(title);
     expect(root.querySelector('h1')?.textContent).toBe(title);
@@ -202,8 +232,9 @@ describe('Nebunny', () => {
       expect(root.querySelector(link.hash)).not.toBeNull();
     }
     root.querySelector<HTMLButtonElement>('.langs [lang=es]')!.click();
+    await fixture.whenStable();
     fixture.detectChanges();
-    expect(location.search).toBe('?lang=es');
+    expect(TestBed.inject(Router).url).toBe('/nebunny/privacy-policy?lang=es');
     expect(root.querySelector('h1')?.textContent).toBe('Política de privacidad');
     expect(root.querySelector('a[href="/nebunny/support?lang=en"]')).not.toBeNull();
   });

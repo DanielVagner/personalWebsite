@@ -391,3 +391,31 @@ p {
     transition-duration: 0.01ms !important;
   }
 }
+// Keep the app shell steady while Nebunny page content changes.
+::view-transition {
+  pointer-events: none;
+}
+app-root.nebunny .page-outlet {
+  view-transition-name: nebunny-content;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-group(nebunny-content) {
+  animation-duration: 180ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+::view-transition-old(nebunny-content),
+::view-transition-new(nebunny-content) {
+  animation-duration: 180ms;
+  mix-blend-mode: normal;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
