@@ -1,11 +1,3 @@
-import { CONTACT_EMAIL } from '../sections/contact/contact.config';
-
-export const operator = {
-  name: 'Daniel Vágner',
-  address: 'Jeřice 135, 508 01 Jeřice',
-  email: CONTACT_EMAIL,
-};
-
 export const privacyUpdated = '2026-12-19';
 
 const sources = {
@@ -60,6 +52,7 @@ export const privacy: Record<PolicyLanguage, Policy> = {
         id: 'game',
         title: 'Hraní a uložený postup',
         paragraphs: [
+          'Už při spuštění se verze pro Android připojuje k serverům Unity pro konfiguraci a sběr provozních údajů (config.uca.cloud.unity3d.com a cdp.cloud.unity3d.com). Unity při spojení vidí IP adresu zařízení. Ke spojení dochází i bez nákupu.',
           'Nebunny nevyžaduje registraci. Ve hře nejsou reklamy, chat ani veřejné profily. Ke hraní nepotřebuji přístup ke kontaktům, mikrofonu, fotoaparátu ani přesné poloze zařízení.',
           'Hra si přímo v zařízení ukládá postup v misích, odměny, vybrané oblečení, vzhled lodi, nastavení zvuku, ovládání, jazyka a obtížnosti i informaci o odemčení plné hry. Díky tomu můžete pokračovat tam, kde jste skončili. Herní postup neukládám na vlastní server.',
           'Místní údaje zůstanou v zařízení do jejich přepsání nebo smazání. Na Androidu můžete vymazat úložiště aplikace, na iOS aplikaci smazat. Tím přijdete o místní postup. Systémové zálohy spravujete u Googlu nebo Applu a mohou data obnovit. Smazání hry nezruší nákup v obchodě.',
@@ -164,6 +157,7 @@ export const privacy: Record<PolicyLanguage, Policy> = {
         id: 'game',
         title: 'El juego y el progreso guardado',
         paragraphs: [
+          'Al iniciarse, la versión para Android se conecta a los servidores de Unity para la configuración y la recopilación de datos operativos (config.uca.cloud.unity3d.com y cdp.cloud.unity3d.com). Unity ve la dirección IP del dispositivo al conectarse, incluso sin realizar una compra.',
           'Nebunny no requiere registro y no tiene anuncios, chat ni perfiles públicos. Para jugar no hace falta acceder a los contactos, al micrófono, a la cámara ni a la ubicación precisa.',
           'Para que puedas continuar la partida, el juego guarda en tu dispositivo el progreso de las misiones, las recompensas, la ropa, el aspecto de la nave, los ajustes de sonido, los controles, el idioma, la dificultad y el desbloqueo del juego completo. No guardo una copia del progreso en servidores propios.',
           'Los datos locales se conservan hasta que se sustituyen o se borran. Al borrar los datos de la aplicación en Android o eliminarla en iOS se pierde el progreso local. Las copias de seguridad de Google o Apple pueden restaurarlo. Puedes gestionarlas con el proveedor correspondiente. Eliminar el juego no cancela la compra.',
@@ -267,6 +261,7 @@ export const privacy: Record<PolicyLanguage, Policy> = {
         id: 'game',
         title: 'Spielen und Spielstand',
         paragraphs: [
+          'Schon beim Start verbindet sich die Android-Version mit Unity-Servern für die Konfiguration und die Erfassung von Betriebsdaten (config.uca.cloud.unity3d.com und cdp.cloud.unity3d.com). Dabei sieht Unity die IP-Adresse des Geräts. Die Verbindung erfolgt auch ohne Kauf.',
           'Nebunny hat keine Registrierung, Werbung, Chats oder öffentlichen Profile. Das Spiel braucht keinen Zugriff auf Kontakte, Mikrofon, Kamera oder genauen Standort.',
           'Damit Sie weiterspielen können, speichert Nebunny den Fortschritt in den Missionen, Belohnungen, Kleidung, Aussehen des Raumschiffs, Ton, Steuerung, Sprache, Schwierigkeitsgrad und Freischaltung auf Ihrem Gerät. Ich speichere den Spielstand auf keinem eigenen Server.',
           'Die lokalen Daten bleiben erhalten, bis sie überschrieben oder gelöscht werden. Wenn Sie unter Android die App-Daten löschen oder unter iOS die App löschen, geht der lokale Spielstand verloren. Sicherungskopien bei Apple oder Google können ihn wiederherstellen. Die Sicherungen verwalten Sie beim jeweiligen Anbieter. Das Löschen der App macht den Kauf nicht rückgängig.',
@@ -369,6 +364,7 @@ export const privacy: Record<PolicyLanguage, Policy> = {
         id: 'game',
         title: 'Playing and saving progress',
         paragraphs: [
+          'On startup, the Android version connects to Unity servers for configuration and operational data collection (config.uca.cloud.unity3d.com and cdp.cloud.unity3d.com). Unity sees the device IP address when it connects, even without a purchase.',
           'Nebunny has no sign-up, ads, chat or public profiles. Playing does not require access to your contacts, microphone, camera or precise location.',
           'The game saves mission progress, rewards, outfits, ship appearance, sound, controls, language, difficulty and unlock status on your device so you can pick up where you left off. I don’t keep a copy of your progress on my servers.',
           'Local data stays until overwritten or deleted. Clear app storage on Android or delete the app on iOS to remove local progress. Your Apple or Google backups may restore this data. Manage backups with the respective provider. Deleting the game does not cancel a purchase.',

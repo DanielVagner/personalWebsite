@@ -1,7 +1,9 @@
 import { Component, ChangeDetectionStrategy, inject, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { MatButton, MatIconButton } from '@angular/material/button';
+import { MatButton } from '@angular/material/button';
 import { Nebunny } from './nebunny';
+import { operator } from './operator';
+import { terms } from './terms-copy';
 
 @Component({
   selector: 'app-nebunny-page',
@@ -12,4 +14,6 @@ import { Nebunny } from './nebunny';
 })
 export class TermsPage {
   readonly state = inject(Nebunny);
+  readonly operator = operator;
+  readonly copy = computed(() => terms[this.state.lang()]);
 }

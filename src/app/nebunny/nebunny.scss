@@ -437,7 +437,12 @@ app-root.nebunny {
       font-style: normal;
       a {
         color: var(--link);
+        text-decoration: none;
         text-underline-offset: 4px;
+        &:hover,
+        &:focus-visible {
+          text-decoration: underline;
+        }
       }
     }
     address {
@@ -452,15 +457,14 @@ app-root.nebunny {
       border-radius: var(--radius);
       padding: 20px 24px;
       font-size: 15px;
+      a {
+        display: flex;
+        align-items: center;
+        min-height: 36px;
+      }
     }
     #objection {
       margin-bottom: 12px;
-    }
-    p.notice {
-      background: light-dark(#fff0c8, #503912);
-      border-radius: 16px;
-      padding: 16px 20px;
-      color: light-dark(#603e00, #ffe3a2);
     }
     .btn {
       margin-top: 28px;
@@ -478,20 +482,30 @@ app-root.nebunny {
       display: none;
     }
   }
-  @include down(960px) {
-    .bar--policy nav {
+  .bar .nav-toggle {
+    display: none;
+  }
+  @include down(1100px) {
+    .bar nav {
       display: none;
     }
+    .bar .nav-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
   }
-  @include down(480px) {
+  @include down(540px) {
     .bar--policy .brand > span {
       display: none;
     }
   }
-  @include down(840px) {
-    .bar nav {
+  @include down(420px) {
+    .bar .brand > span {
       display: none;
     }
+  }
+  @include down(840px) {
     .hero,
     .family-inner,
     .parents {

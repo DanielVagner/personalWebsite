@@ -3,7 +3,8 @@ import { Meta } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { MatButton, MatIconButton } from '@angular/material/button';
 import { Nebunny } from './nebunny';
-import { operator, privacy, privacyUpdated } from './privacy';
+import { privacy, privacyUpdated } from './privacy';
+import { operator } from './operator';
 @Component({
   selector: 'app-nebunny-page',
   imports: [MatButton, RouterLink],

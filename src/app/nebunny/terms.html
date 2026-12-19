@@ -1,6 +1,50 @@
 <main class="container legal-page">
   <a matButton class="back" [routerLink]="state.routeLink()">← {{ state.t().back }}</a>
+  @let text = copy();
+  <p class="eyebrow">
+    Nebunny · <time datetime="2026-12-19">{{ text.date }}</time>
+  </p>
   <h1 class="h h2">{{ state.t().termsTitle }}</h1>
-  <p class="notice">{{ state.t().preview }}</p>
-  <p>{{ state.t().termsIntro }}</p>
+  <section class="kids">
+    <h2>{{ state.t().legal }}</h2>
+    <p>{{ text.summary }}</p>
+  </section>
+  <nav class="contents" [attr.aria-label]="state.t().termsTitle">
+    @for (section of text.sections; track section.id) {
+      <a [routerLink]="[]" queryParamsHandling="preserve" [fragment]="section.id">{{
+        section.title
+      }}</a>
+    }
+  </nav>
+  @for (section of text.sections; track section.id) {
+    <article [id]="section.id">
+      <h2>{{ section.title }}</h2>
+      @for (paragraph of section.body; track $index) {
+        <p>{{ paragraph }}</p>
+      }
+      @if (section.id === 'provider') {
+        <address>
+          <strong>{{ operator.name }}</strong>
+          <span>{{ text.registration }}</span>
+          <span>{{ operator.address }}, {{ text.country }}</span>
+          <a [href]="'mailto:' + operator.email + '?subject=Nebunny%20support'">{{
+            operator.email
+          }}</a>
+        </address>
+      }
+      @if (section.links) {
+        <div class="sources">
+          @for (link of section.links; track link.url) {
+            <a [href]="link.url" referrerpolicy="no-referrer">{{ link.label }}</a>
+          }
+        </div>
+      }
+    </article>
+  }
+  <a matButton="outlined" class="btn" [routerLink]="state.routeLink('support')">{{
+    state.t().support
+  }}</a>
+  <a matButton class="btn" [routerLink]="state.routeLink('privacy-policy')">{{
+    state.t().privacy
+  }}</a>
 </main>

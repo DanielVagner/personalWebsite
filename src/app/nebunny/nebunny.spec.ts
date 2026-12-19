@@ -50,7 +50,7 @@ describe('Nebunny', async () => {
     expect(root.querySelector('h1')?.textContent).toContain('Little bunny.');
     expect(root.querySelectorAll('.thumbs button')).toHaveLength(8);
     for (const path of ['privacy-policy', 'terms', 'support']) {
-      expect(root.querySelector(`a[href="/nebunny/${path}?lang=en"]`)).not.toBeNull();
+      expect(root.querySelector(`header nav a[href="/nebunny/${path}?lang=en"]`)).not.toBeNull();
     }
     expect(root.querySelector('a[href="/"]')).toBeNull();
     expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe(
@@ -206,7 +206,20 @@ describe('Nebunny', async () => {
     if (path === 'support') {
       expect(root.querySelector('a[href^="mailto:"]')).not.toBeNull();
     } else {
-      expect(root.querySelector('.notice')?.textContent).toContain('Working draft');
+      expect(root.querySelector('#purchase')?.textContent).toContain('one-time');
+      expect(root.querySelector('main')?.textContent).not.toContain('Working draft');
+    }
+  });
+
+  it('links each Czech terms entry to the corresponding section', async () => {
+    const root = await render('/nebunny/terms?lang=cs');
+    expect(root.querySelector('#purchase')?.textContent).toContain('jednorázový');
+    expect(root.querySelector('address')?.textContent).toContain('01673459');
+    const links = root.querySelectorAll<HTMLAnchorElement>('.contents a');
+    expect(links.length).toBe(6);
+    for (const link of links) {
+      expect(link.search).toBe('?lang=cs');
+      expect(root.querySelector(link.hash + ' h2')?.textContent).toBe(link.textContent);
     }
   });
 

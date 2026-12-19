@@ -69,7 +69,7 @@ positions on back/forward navigation and supports direct fragment links.
 
 - `/nebunny` — game presentation, screenshot gallery and on-demand 30-second trailer (Czech and English narration and captions)
 - `/nebunny/privacy-policy` — privacy policy for the game, site and support
-- `/nebunny/terms` — draft terms of use
+- `/nebunny/terms` — terms of use in Czech and English
 - `/nebunny/support` — support contact
 
 Append `?lang=en` for English or `?lang=cs` for Czech. Vercel rewrites these
@@ -91,4 +91,7 @@ support and terms open the English versions.
 - Document access controls and deletion procedures. Remove routine support threads
   from Gmail including sent and archived copies within six months of resolution.
   This is manual. Handle children's data promptly as described in the policy.
-- Finalize the draft terms of use and check all published links.
+- Check the terms against final store listings, licences and regional consumer requirements.
+- Recheck startup traffic before release. The Android v0.1.0 (5) emulator test reached
+  config.uca.cloud.unity3d.com and cdp.cloud.unity3d.com without a purchase. TLS
+  prevented verification of the payload. Verify iOS separately.

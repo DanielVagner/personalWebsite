@@ -21,7 +21,7 @@
   </article>
   <nav class="contents" [attr.aria-label]="policyText.contents">
     @for (item of policyText.sections; track item.id) {
-      <a [href]="state.home() + '#' + item.id">{{ item.title }}</a>
+      <a [routerLink]="[]" queryParamsHandling="preserve" [fragment]="item.id">{{ item.title }}</a>
     }
   </nav>
   @for (item of policyText.sections; track item.id) {
@@ -42,5 +42,7 @@
   <a matButton="outlined" class="btn" [routerLink]="state.routeLink('support')">{{
     state.t().support
   }}</a>
-  <a matButton class="btn" [href]="state.home() + '#contact'">{{ policyText.back }}</a>
+  <a matButton class="btn" [routerLink]="[]" queryParamsHandling="preserve" fragment="contact">{{
+    policyText.back
+  }}</a>
 </main>

@@ -1,5 +1,7 @@
 import { ThemeSwitch } from '../shared/theme-switch';
-import { MatButton } from '@angular/material/button';
+import { MatButton, MatIconButton } from '@angular/material/button';
+import { MatMenuModule } from '@angular/material/menu';
+import { ViewportScroller } from '@angular/common';
 import {
   ViewEncapsulation,
   ChangeDetectionStrategy,
@@ -51,10 +53,7 @@ const copy = {
     trailer: 'Přehrát trailer',
     legal: 'Informace pro rodiče',
     legalDesc: 'Informace o soukromí, podmínkách používání a kontakt na podporu.',
-    preview: 'Pracovní návrh — není připraven k odeslání do obchodu.',
     termsTitle: 'Podmínky používání',
-    termsIntro:
-      'Pracovní návrh podmínek bude doplněn podle finálního vydání, licence a pravidel nákupů.',
     supportTitle: 'Podpora Nebunny',
     supportIntro:
       'Formulář je pro rodiče a další dospělé. Pokud jsi dítě, popros o pomoc dospělého.',
@@ -94,10 +93,7 @@ const copy = {
     trailer: 'Watch trailer',
     legal: 'For parents',
     legalDesc: 'Privacy information, terms of use and contact details for support.',
-    preview: 'Working draft — not ready for store submission.',
     termsTitle: 'Terms of use',
-    termsIntro:
-      'Draft terms will be completed according to the final release, licence and purchase rules.',
     supportTitle: 'Nebunny support',
     supportIntro:
       'This form is for parents and other adults. If you’re a child, please ask a grown-up for help.',
@@ -133,7 +129,15 @@ const policyNavigation = {
 
 @Component({
   selector: 'app-root',
-  imports: [ThemeSwitch, MatButton, LogoMark, RouterLink, RouterOutlet],
+  imports: [
+    ThemeSwitch,
+    MatButton,
+    MatIconButton,
+    MatMenuModule,
+    LogoMark,
+    RouterLink,
+    RouterOutlet,
+  ],
   templateUrl: './nebunny.html',
   styleUrl: './nebunny.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -177,6 +181,10 @@ export class Nebunny {
   readonly screenshots = [1, 2, 3, 4, 5, 6, 7, 8];
 
   constructor() {
+    inject(ViewportScroller).setOffset(() => [
+      0,
+      (document.querySelector('header.bar')?.clientHeight ?? 0) + 8,
+    ]);
     this.meta.updateTag({ name: 'robots', content: 'noindex, follow' });
     this.updateDocument();
     this.router.events.pipe(takeUntilDestroyed()).subscribe((event) => {
@@ -224,11 +232,13 @@ export class Nebunny {
             de: 'Datenschutzerklärung',
             es: 'Política de privacidad',
           }[this.locale()] + ' | Nebunny'
-        : 'Nebunny | Daniel Vágner',
+        : this.page === 'terms'
+          ? this.t().termsTitle + ' | Nebunny'
+          : 'Nebunny | Daniel Vágner',
     );
     this.meta.updateTag({
       name: 'description',
-      content: this.t().description,
+      content: this.page === 'terms' ? this.t().legalDesc : this.t().description,
     });
   }
   setLang(lang: PolicyLanguage): void {

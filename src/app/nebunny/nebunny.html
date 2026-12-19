@@ -7,6 +7,7 @@
     <nav aria-label="Nebunny">
       <a matButton [routerLink]="routeLink()">{{ t().explore }}</a
       ><a matButton [routerLink]="routeLink('privacy-policy')">{{ t().privacy }}</a
+      ><a matButton [routerLink]="routeLink('terms')">{{ t().terms }}</a
       ><a matButton [routerLink]="routeLink('support')">{{ t().support }}</a>
     </nav>
     <div class="preferences">
@@ -24,6 +25,27 @@
           </button>
         }
       </div>
+      <button
+        matIconButton
+        class="nav-toggle"
+        [matMenuTriggerFor]="mobileNav"
+        aria-label="Nebunny menu"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M4 6h16M4 12h16M4 18h16"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+      <mat-menu #mobileNav="matMenu" xPosition="before">
+        <a mat-menu-item [routerLink]="routeLink()">{{ t().explore }}</a>
+        <a mat-menu-item [routerLink]="routeLink('privacy-policy')">{{ t().privacy }}</a>
+        <a mat-menu-item [routerLink]="routeLink('terms')">{{ t().terms }}</a>
+        <a mat-menu-item [routerLink]="routeLink('support')">{{ t().support }}</a>
+      </mat-menu>
     </div>
   </div>
 </header>
