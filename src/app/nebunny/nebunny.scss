@@ -496,11 +496,14 @@ app-root.nebunny {
     }
   }
   @include down(540px) {
-    .bar--policy .brand > span {
+    .bar--legal .brand > span {
       display: none;
     }
   }
   @include down(420px) {
+    .terms-title:lang(de) {
+      font-size: min(32px, 7.8vw);
+    }
     .bar .brand > span {
       display: none;
     }

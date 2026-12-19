@@ -108,14 +108,21 @@ const languages = [
   { code: 'es', label: 'ES', name: 'Español', group: 'Idioma' },
 ] as const;
 
-const policyNavigation = {
+function isLegalPage(page: string) {
+  return page === 'privacy-policy' || page === 'terms';
+}
+
+const legalNavigation = {
   de: {
     explore: 'Zum Spiel',
     privacy: 'Datenschutz',
     support: 'Support (EN)',
     back: 'Zurück zu Nebunny',
     footer: 'Weltraumabenteuer für Familien',
-    terms: 'Nutzungsbedingungen (EN)',
+    terms: 'Nutzungsbedingungen',
+    termsTitle: 'Nutzungsbedingungen',
+    legal: 'Informationen für Eltern',
+    legalDesc: 'Nutzungsbedingungen für Nebunny, Käufe, Erstattungen und Hilfe bei Problemen.',
   },
   es: {
     explore: 'Ver el juego',
@@ -123,7 +130,10 @@ const policyNavigation = {
     support: 'Asistencia (EN)',
     back: 'Volver a Nebunny',
     footer: 'Aventura espacial en familia',
-    terms: 'Condiciones (EN)',
+    terms: 'Condiciones de uso',
+    termsTitle: 'Condiciones de uso',
+    legal: 'Información para las familias',
+    legalDesc: 'Condiciones de uso de Nebunny, compras, reembolsos y asistencia.',
   },
 };
 
@@ -151,19 +161,20 @@ export class Nebunny {
   }
   private readonly router = inject(Router);
   private readonly injector = inject(Injector);
-  get isPolicy(): boolean {
-    return this.page === 'privacy-policy';
+  get isLegal(): boolean {
+    return isLegalPage(this.page);
   }
   get languages() {
-    return this.isPolicy ? languages : languages.slice(0, 2);
+    return this.isLegal ? languages : languages.slice(0, 2);
   }
-  private readonly requested = new URLSearchParams(location.search).get('lang');
-  readonly locale = signal<PolicyLanguage>(
-    this.languages.find((item) => item.code === this.requested)?.code ??
-      (this.isPolicy
-        ? (languages.find((item) => item.code === navigator.language.split('-')[0])?.code ?? 'en')
-        : 'cs'),
-  );
+  private resolveLocale(params: URLSearchParams): PolicyLanguage {
+    const selected = this.languages.find((item) => item.code === params.get('lang'));
+    if (selected) return selected.code;
+    if (!this.isLegal) return 'cs';
+    const preferred = navigator.language.split('-')[0];
+    return languages.find((item) => item.code === preferred)?.code ?? 'en';
+  }
+  readonly locale = signal(this.resolveLocale(new URLSearchParams(location.search)));
   readonly languageLabel = computed(
     () => languages.find((item) => item.code === this.locale())!.group,
   );
@@ -171,7 +182,7 @@ export class Nebunny {
   readonly t = computed(() => {
     const locale = this.locale();
     return locale === 'de' || locale === 'es'
-      ? { ...copy.en, ...policyNavigation[locale] }
+      ? { ...copy.en, ...legalNavigation[locale] }
       : copy[locale];
   });
   readonly home = signal(location.pathname + location.search);
@@ -191,14 +202,7 @@ export class Nebunny {
       if (!(event instanceof NavigationEnd)) return;
       const url = new URL(event.urlAfterRedirects, location.origin);
       this.route.set(url.pathname);
-      const requested = url.searchParams.get('lang');
-      this.locale.set(
-        this.languages.find((item) => item.code === requested)?.code ??
-          (this.isPolicy
-            ? (languages.find((item) => item.code === navigator.language.split('-')[0])?.code ??
-              'en')
-            : 'cs'),
-      );
+      this.locale.set(this.resolveLocale(url.searchParams));
       this.home.set(url.pathname + url.search);
       this.updateDocument();
       if (this.page === 'support') protectContact();
@@ -225,7 +229,7 @@ export class Nebunny {
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
     this.meta.updateTag({ property: 'og:url', content: url });
     this.title.setTitle(
-      this.isPolicy
+      this.page === 'privacy-policy'
         ? {
             cs: 'Zásady ochrany soukromí',
             en: 'Privacy policy',
@@ -247,7 +251,7 @@ export class Nebunny {
     void this.router.navigateByUrl(url, { replaceUrl: true });
   }
   link(page = ''): string {
-    const locale = page === 'privacy-policy' ? this.locale() : this.lang();
+    const locale = isLegalPage(page) ? this.locale() : this.lang();
     return '/nebunny' + (page ? '/' + page : '') + '?lang=' + locale;
   }
   routeLink(page = '') {

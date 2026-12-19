@@ -224,6 +224,49 @@ describe('Nebunny', async () => {
   });
 
   it.each([
+    ['de', 'Nutzungsbedingungen', 'Widerruf und Erstattung', 'Informationen für Eltern'],
+    ['es', 'Condiciones de uso', 'Desistimiento y reembolsos', 'Información para las familias'],
+  ])(
+    'keeps %s when following links between legal documents',
+    async (lang, title, refunds, parents) => {
+      const root = await render('/nebunny/privacy-policy?lang=' + lang);
+      const terms = root.querySelector<HTMLAnchorElement>(
+        `header nav a[href="/nebunny/terms?lang=${lang}"]`,
+      )!;
+      expect(terms.textContent?.trim()).toBe(title);
+      terms.click();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      expect(document.documentElement.lang).toBe(lang);
+      expect(document.title).toBe(title + ' | Nebunny');
+      expect(root.querySelector('h1')?.textContent).toBe(title);
+      expect(root.querySelector('.kids h2')?.textContent).toBe(parents);
+      expect(root.querySelectorAll('main article')).toHaveLength(6);
+      expect(root.querySelector('#refunds h2')?.textContent).toBe(refunds);
+      expect(root.querySelector(`#refunds a[href$="?hl=${lang}"]`)).not.toBeNull();
+      expect(root.querySelector('a.back')?.getAttribute('href')).toBe('/nebunny?lang=en');
+      expect(root.querySelector('main a[href="/nebunny/support?lang=en"]')).not.toBeNull();
+      const privacy = root.querySelector<HTMLAnchorElement>(
+        `main a[href="/nebunny/privacy-policy?lang=${lang}"]`,
+      )!;
+      privacy.click();
+      await fixture.whenStable();
+      expect(TestBed.inject(Router).url).toBe('/nebunny/privacy-policy?lang=' + lang);
+    },
+  );
+
+  it('keeps the active terms section when switching from German to Spanish', async () => {
+    const root = await render('/nebunny/terms?lang=de#purchase');
+    expect(root.querySelector('#purchase')?.textContent).toContain('Ein einmaliger Kauf');
+    root.querySelector<HTMLButtonElement>('.langs [lang=es]')!.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(TestBed.inject(Router).url).toBe('/nebunny/terms?lang=es#purchase');
+    expect(root.querySelector('#purchase')?.textContent).toContain('Una compra única');
+    expect(root.querySelector('footer a[href="/nebunny/privacy-policy?lang=es"]')).not.toBeNull();
+  });
+
+  it.each([
     ['cs', 'Zásady ochrany soukromí', '6 měsíců'],
     ['en', 'Privacy policy', '6 months'],
     ['de', 'Datenschutzerklärung', '6 Monate'],

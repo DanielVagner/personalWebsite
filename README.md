@@ -69,15 +69,16 @@ positions on back/forward navigation and supports direct fragment links.
 
 - `/nebunny` — game presentation, screenshot gallery and on-demand 30-second trailer (Czech and English narration and captions)
 - `/nebunny/privacy-policy` — privacy policy for the game, site and support
-- `/nebunny/terms` — terms of use in Czech and English
+- `/nebunny/terms` — terms of use in Czech, English, German and Spanish
 - `/nebunny/support` — support contact
 
 Append `?lang=en` for English or `?lang=cs` for Czech. Vercel rewrites these
 paths to the SPA entry point and preserves the existing portfolio and contact API.
 The preview remains non-indexable and excludes Vercel Analytics and Speed Insights.
-The policy also supports `?lang=de` and `?lang=es`. Without a language parameter
-it uses the browser language with an English fallback. German and Spanish links to
-support and terms open the English versions.
+Both legal pages also support `?lang=de` and `?lang=es` and preserve the selected
+language when switching between documents. Without a language parameter they use
+the browser language with an English fallback. From German and Spanish documents,
+links to the home and support pages open the English versions.
 
 ### Before submitting Nebunny to stores
 

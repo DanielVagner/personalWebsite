@@ -15,5 +15,5 @@ import { terms } from './terms-copy';
 export class TermsPage {
   readonly state = inject(Nebunny);
   readonly operator = operator;
-  readonly copy = computed(() => terms[this.state.lang()]);
+  readonly copy = computed(() => terms[this.state.locale()]);
 }
