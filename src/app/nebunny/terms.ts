@@ -2,12 +2,13 @@ import { Component, ChangeDetectionStrategy, inject, computed } from '@angular/c
 import { RouterLink } from '@angular/router';
 import { MatButton } from '@angular/material/button';
 import { Nebunny } from './nebunny';
+import { NebunnyLanguage } from './language-switch';
 import { operator } from './operator';
 import { terms } from './terms-copy';
 
 @Component({
   selector: 'app-nebunny-page',
-  imports: [MatButton, RouterLink],
+  imports: [MatButton, RouterLink, NebunnyLanguage],
   templateUrl: './terms.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { style: 'display:contents' },

@@ -257,6 +257,8 @@ describe('Nebunny', async () => {
 
   it('keeps the active terms section when switching from German to Spanish', async () => {
     const root = await render('/nebunny/terms?lang=de#purchase');
+    expect(root.querySelector('header .langs')).toBeNull();
+    expect(root.querySelectorAll('main .langs button')).toHaveLength(4);
     expect(root.querySelector('#purchase')?.textContent).toContain('Ein einmaliger Kauf');
     root.querySelector<HTMLButtonElement>('.langs [lang=es]')!.click();
     await fixture.whenStable();
@@ -281,7 +283,8 @@ describe('Nebunny', async () => {
     expect(root.querySelector('address a[href^="tel:"]')).toBeNull();
     expect(root.querySelector('#support')?.textContent).toContain(retention);
     expect(root.querySelector('#website')?.textContent).toContain('BotID Basic');
-    expect(root.querySelectorAll('.langs button')).toHaveLength(4);
+    expect(root.querySelector('header .langs')).toBeNull();
+    expect(root.querySelectorAll('main .langs button')).toHaveLength(4);
     expect(root.querySelector('a[href="/"]')).toBeNull();
     for (const link of root.querySelectorAll<HTMLAnchorElement>('.contents a')) {
       expect(link.search).toBe('?lang=' + lang);

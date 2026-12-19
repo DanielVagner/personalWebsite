@@ -1,4 +1,4 @@
-<header class="bar" [class.bar--legal]="isLegal">
+<header class="bar">
   <div class="container bar-inner">
     <a class="brand" [routerLink]="routeLink()" aria-label="Daniel Vágner.dev · Nebunny"
       ><app-logo-mark [size]="30" /><span>Daniel Vágner<span class="tld">.dev</span></span
@@ -12,19 +12,9 @@
     </nav>
     <div class="preferences">
       <app-theme-switch [lang]="locale()" />
-      <div class="langs" role="group" [attr.aria-label]="languageLabel()">
-        @for (language of languages; track language.code) {
-          <button
-            matButton
-            (click)="setLang(language.code)"
-            [attr.lang]="language.code"
-            [title]="language.name"
-            [attr.aria-pressed]="locale() === language.code"
-          >
-            {{ language.label }}
-          </button>
-        }
-      </div>
+      @if (!isLegal) {
+        <app-nebunny-language [state]="this" />
+      }
       <button
         matIconButton
         class="nav-toggle"

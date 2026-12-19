@@ -37,8 +37,8 @@ app-root.nebunny {
     .bar .bar-inner {
       gap: 4px;
     }
-    .bar .langs button {
-      min-width: 34px;
+    .bar .langs {
+      --lang-width: 34px;
     }
   }
   .bar-inner {
@@ -403,6 +403,17 @@ app-root.nebunny {
     .back {
       margin: 0 0 24px -12px;
     }
+    .document-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+      .back {
+        margin-bottom: 0;
+      }
+    }
     .h2 {
       margin-bottom: 24px;
     }
@@ -493,11 +504,6 @@ app-root.nebunny {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-    }
-  }
-  @include down(540px) {
-    .bar--legal .brand > span {
-      display: none;
     }
   }
   @include down(420px) {

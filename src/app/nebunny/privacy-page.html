@@ -1,5 +1,8 @@
 <main class="container legal-page">
-  <a matButton class="back" [routerLink]="state.routeLink()">← {{ state.t().back }}</a>
+  <div class="document-tools">
+    <a matButton class="back" [routerLink]="state.routeLink()">← {{ state.t().back }}</a>
+    <app-nebunny-language [state]="state" />
+  </div>
   @let policyText = policy();
   <p class="eyebrow">
     Nebunny · <time [attr.datetime]="updated">{{ policyText.updated }}</time>

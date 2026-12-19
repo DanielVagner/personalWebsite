@@ -279,24 +279,49 @@ p {
 }
 
 .langs {
+  --lang-width: 40px;
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 2px;
   padding: 3px;
   border-radius: 32px;
   background: var(--surface-alt);
+  box-shadow: inset 0 0 0 1px light-dark(#304a8514, #ffffff12);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 3px auto 3px 3px;
+    width: var(--lang-width);
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(155deg, #ffffff42, transparent 62%),
+      light-dark(#e1ebff, #395792);
+    box-shadow: inset 0 1px 1px #ffffff80, inset 0 0 0 1px #ffffff24, 0 2px 5px #0b193429;
+    transform: translateX(0);
+    @include motion {
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+
+  @for $i from 1 through 3 {
+    &:has(> button:nth-child(#{$i + 1})[aria-pressed='true'])::before {
+      transform: translateX(calc(#{$i} * (100% + 2px)));
+    }
+  }
 }
 
 .langs button[matButton] {
-  min-width: 40px;
+  min-width: var(--lang-width);
+  width: var(--lang-width);
   height: 34px;
   font-size: 12px;
   padding: 0;
   color: var(--text-muted);
   &[aria-pressed='true'] {
-    background: light-dark(white, #3c5083);
     color: light-dark(var(--accent), white);
-    box-shadow: var(--mat-sys-level1);
   }
 }
 
@@ -400,6 +425,30 @@ html:has(app-root.nebunny) {
 }
 app-root.nebunny .page-outlet {
   view-transition-name: nebunny-content;
+}
+app-root.nebunny app-nebunny-language {
+  view-transition-name: nebunny-language;
+}
+app-root.nebunny .preferences app-theme-switch {
+  view-transition-name: nebunny-theme;
+}
+::view-transition-group(nebunny-language),
+::view-transition-group(nebunny-theme) {
+  z-index: 1;
+  animation-duration: 460ms;
+  animation-timing-function: cubic-bezier(0.22, 0.75, 0.2, 1);
+}
+// Reveal the extra languages at their native size as the pill widens.
+::view-transition-group(nebunny-language) {
+  z-index: 2;
+  overflow: clip;
+  border-radius: 32px;
+}
+::view-transition-old(nebunny-language),
+::view-transition-new(nebunny-language) {
+  height: 100%;
+  object-fit: none;
+  object-position: left center;
 }
 ::view-transition-old(root),
 ::view-transition-new(root) {

@@ -1,4 +1,5 @@
 import { ThemeSwitch } from '../shared/theme-switch';
+import { NebunnyLanguage } from './language-switch';
 import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
 import { ViewportScroller } from '@angular/common';
@@ -141,6 +142,7 @@ const legalNavigation = {
   selector: 'app-root',
   imports: [
     ThemeSwitch,
+    NebunnyLanguage,
     MatButton,
     MatIconButton,
     MatMenuModule,
