@@ -36,18 +36,18 @@ const copy = {
     invalidEmail: 'Zadejte platnou e-mailovou adresu.',
     emptyMessage: 'Napište, s čím potřebujete pomoct.',
     submit: 'Odeslat zprávu',
-    sending: 'Odesílám…',
+    sending: 'Odesílání…',
     fallback: 'Napsat e-mailem',
-    privacy: 'Jak zpracovávám údaje podpory',
+    privacy: 'Jak podpora zpracovává údaje',
     retention:
-      'Zprávu a e-mail použiji k vyřízení dotazu. Běžnou korespondenci smažu do 6 měsíců od vyřešení.',
+      'Podpora použije zprávu a e-mailovou adresu k vyřízení dotazu. Běžnou korespondenci správce smaže do 6 měsíců od vyřešení dotazu.',
     local:
       'V místním náhledu není připojená pošta. Tlačítko „Napsat e-mailem“ otevře vaši poštovní aplikaci s připravenou zprávou. Tam ji můžete odeslat.',
     blocked:
       'Ochrana proti spamu nemohla ověřit požadavek. Zkuste to znovu nebo napište přímo e-mailem.',
     error: 'Zprávu se nepodařilo odeslat. Zkuste to znovu nebo napište e-mailem.',
     limit: 'Příliš mnoho pokusů. Zkuste to za 10 minut nebo napište e-mailem.',
-    sent: 'Zprávu jsme přijali. Odpověď přijde na váš e-mail.',
+    sent: 'Zpráva byla odeslána. Odpověď dostanete e-mailem.',
     again: 'Napsat další zprávu',
   },
   en: {
@@ -63,19 +63,19 @@ const copy = {
     message: 'Message',
     hint: 'Leave out personal details about children, passwords and payment information.',
     invalidEmail: 'Enter a valid email address.',
-    emptyMessage: 'Tell us what you need help with.',
+    emptyMessage: 'Describe what you need help with.',
     submit: 'Send message',
     sending: 'Sending…',
     fallback: 'Send by email',
-    privacy: 'How I handle support data',
+    privacy: 'How support handles your data',
     retention:
-      'I use your email and message to answer your question. I delete regular correspondence within 6 months of resolution.',
+      'Nebunny support uses your email address and message to answer your question. The controller deletes routine correspondence within 6 months of resolving your request.',
     local:
       'This local preview has no mail service. Choose “Send by email” to open the prepared message in your email app and send it there.',
     blocked: 'The spam check couldn’t verify your request. Try again or send an email directly.',
-    error: 'We couldn’t send your message. Try again or send it by email.',
+    error: 'Your message couldn’t be sent. Try again or send it by email.',
     limit: 'Too many attempts. Try again in 10 minutes or send an email.',
-    sent: 'Message received. We’ll reply by email.',
+    sent: 'Message received. You’ll get a reply by email.',
     again: 'Write another message',
   },
 };

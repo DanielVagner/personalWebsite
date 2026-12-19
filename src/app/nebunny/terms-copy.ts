@@ -28,7 +28,7 @@ export const terms: Record<'cs' | 'en', Terms> = {
         id: 'provider',
         title: 'Kdo hru poskytuje',
         body: [
-          'Jsem vývojář hry Nebunny. Tyto podmínky upravují používání hry na Androidu a iOS. Děti by měly hrát se souhlasem rodiče nebo zákonného zástupce. Nákup a komunikaci s podporou prosím nechte na dospělém.',
+          'Poskytovatelem hry Nebunny je Daniel Vágner. Tyto podmínky upravují používání hry na Androidu a iOS. Děti by měly hrát se souhlasem rodiče nebo zákonného zástupce. Nákup a komunikaci s podporou nechte na dospělém.',
         ],
       },
       {
@@ -53,7 +53,7 @@ export const terms: Record<'cs' | 'en', Terms> = {
         title: 'Herní postup a aktualizace',
         body: [
           'Postup se ukládá do zařízení. Smazáním dat nebo odinstalováním hry o něj můžete přijít. Obnovení nákupu zpřístupní placený obsah, ale neobnoví odehrané mise.',
-          'Požadavky na zařízení najdete v obchodě. Aktualizace včetně potřebných oprav poskytujeme prostřednictvím obchodu. Instalujte je, aby hra fungovala správně a bezpečně.',
+          'Požadavky na zařízení najdete v obchodě. Poskytovatel vydává aktualizace včetně potřebných oprav prostřednictvím obchodu. Instalujte je, aby hra fungovala správně a bezpečně.',
         ],
       },
       {
@@ -74,7 +74,7 @@ export const terms: Record<'cs' | 'en', Terms> = {
         body: [
           'Pokud hra nefunguje nebo se nákup neodemkl, napište na podporu. Uveďte zařízení, verzi systému a popis problému. Neposílejte hesla, údaje o kartě ani osobní údaje dítěte.',
           'Reklamaci uplatněte u prodávajícího. U vadného digitálního obsahu můžete požadovat nápravu a při splnění zákonných podmínek také přiměřenou slevu nebo odstoupení od smlouvy. Tyto podmínky neomezují závazná spotřebitelská práva platná ve vaší zemi.',
-          'Pokud se spotřebitelský spor se mnou nepodaří vyřešit přímo, můžete se obrátit na Českou obchodní inspekci, Ústřední inspektorát – oddělení ADR, Gorazdova 1969/24, 120 00 Praha 2.',
+          'Pokud se spotřebitelský spor s poskytovatelem nepodaří vyřešit přímo, můžete se obrátit na Českou obchodní inspekci, Ústřední inspektorát – oddělení ADR, Gorazdova 1969/24, 120 00 Praha 2.',
         ],
         links: [{ label: 'Mimosoudní řešení sporů u ČOI', url: adr }],
       },
@@ -91,7 +91,7 @@ export const terms: Record<'cs' | 'en', Terms> = {
         id: 'provider',
         title: 'Who provides the game',
         body: [
-          'I develop Nebunny. These terms cover the use of the game on Android and iOS. Children should play with permission from a parent or legal guardian. Please leave purchases and support requests to an adult.',
+          'Daniel Vágner provides the game Nebunny. These terms cover the use of the game on Android and iOS. Children should play with permission from a parent or legal guardian. Please leave purchases and support requests to an adult.',
         ],
       },
       {
@@ -116,7 +116,7 @@ export const terms: Record<'cs' | 'en', Terms> = {
         title: 'Saved progress and updates',
         body: [
           'The game saves progress on your device. Clearing app data or uninstalling the game may erase it. Restoring a purchase unlocks paid content but does not restore completed missions.',
-          'Check the store listing for device requirements. We provide updates, including necessary fixes, through the store. Install them to keep the game working properly and securely.',
+          'Check the store listing for device requirements. The provider distributes updates, including necessary fixes, through the store. Install them to keep the game working properly and securely.',
         ],
       },
       {
@@ -137,7 +137,7 @@ export const terms: Record<'cs' | 'en', Terms> = {
         body: [
           'If the game fails or a purchase does not unlock, contact support with your device model, operating system version and a description of the problem. Leave out passwords, card details and personal information about children.',
           'Contact the seller to make a claim. If digital content is faulty, you can request a fix and, where the law allows, a proportionate price reduction or termination of the contract. These terms do not limit mandatory consumer rights in your country.',
-          'If we cannot resolve a consumer dispute directly, you can contact the Czech Trade Inspection Authority, Central Inspectorate, ADR Department, Gorazdova 1969/24, 120 00 Prague 2, Czechia.',
+          'If you cannot resolve a consumer dispute directly with the provider, you can contact the Czech Trade Inspection Authority, Central Inspectorate, ADR Department, Gorazdova 1969/24, 120 00 Prague 2, Czechia.',
         ],
         links: [{ label: 'Out-of-court dispute resolution in Czechia', url: adr }],
       },

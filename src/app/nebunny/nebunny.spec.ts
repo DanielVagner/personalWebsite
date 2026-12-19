@@ -176,7 +176,7 @@ describe('Nebunny', async () => {
     [404, 'local preview'],
     [403, 'spam check'],
     [503, 'spam check'],
-    [500, 'couldn’t send'],
+    [500, 'Your message couldn’t be sent'],
   ] as const)('keeps the message available by email after HTTP %s', async (status, explanation) => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(null, { status }));
     const root = await render('/nebunny/support?lang=en');
