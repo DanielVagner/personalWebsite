@@ -286,6 +286,14 @@ button[aria-current='step'] {
 
 /* ── iPhone ────────────────────────────────────────────────── */
 .ph {
+  --ink: #fff;
+  --muted: #d6e3ff;
+  --ring-start: #4af5da;
+  --ring-end: #87acff;
+  --track: #e2eeff30;
+  --accent-phone: #8dfff0;
+  --glass: linear-gradient(135deg, #ffffff24, #ffffff08 55%, #ffffff15);
+  color: var(--ink);
   position: relative;
   flex: none;
   width: 294px;
@@ -314,7 +322,11 @@ button[aria-current='step'] {
   position: absolute;
   inset: 6px;
   border-radius: 39px;
-  background: #0e1219;
+  background:
+    radial-gradient(ellipse 94% 40% at 108% 28%, #007991, transparent 91%),
+    radial-gradient(ellipse 82% 32% at -8% 57%, #6445bd, transparent 92%),
+    radial-gradient(ellipse 85% 30% at 90% 94%, #203e92, transparent),
+    #0b1130;
   border: 1px solid #000;
 }
 
@@ -336,9 +348,8 @@ button[aria-current='step'] {
   right: 26px;
   display: flex;
   justify-content: space-between;
-  font-size: 9px;
+  font: 650 11px/1.2 var(--font-sans);
   line-height: 1.2;
-  color: #e2e8f0;
 }
 
 .ph__home {
@@ -359,7 +370,6 @@ button[aria-current='step'] {
   right: 21px;
   box-sizing: border-box;
   line-height: 1.25;
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.33);
   will-change: transform, opacity;
 
   @include motion {
@@ -372,10 +382,7 @@ button[aria-current='step'] {
 .ly--1 {
   top: 54px;
   height: 120px;
-  padding: 10px 14px;
-  border-radius: 12px;
-  background: #0e1219;
-  box-shadow: none;
+  padding: 5px 6px;
 }
 
 .ly1__top {
@@ -385,83 +392,93 @@ button[aria-current='step'] {
 }
 
 .ly1__brand {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  svg { color: var(--accent-phone); }
   font-size: 15px;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #a8bdff;
 }
 
 .ly1__avatar {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  background: #1f2c46;
-  color: #a8bdff;
-  font-size: 10px;
+  background: linear-gradient(140deg, #9bfff2, #bba8ff);
+  color: #142247;
+  font-size: 12px;
   font-weight: 600;
 }
 
 .ly1__date {
   margin-top: 12px;
-  font-size: 7.5px;
+  font-size: 9px;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #6b7a94;
+  color: var(--muted);
 }
 
 .ly1__title {
   margin-top: 4px;
-  font-size: 21px;
-  font-weight: 650;
+  font-size: 25px;
+  font-weight: 720;
   letter-spacing: -0.03em;
   white-space: nowrap;
-  color: #eef2fa;
 }
 
 .ly1__sub {
   margin-top: 3px;
-  font-size: 9.5px;
-  color: #8d99af;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.ph:not(.ph--android) {
+  .ly--2, .ly3__card, .ly--5 {
+    background: var(--glass);
+    backdrop-filter: blur(16px) saturate(135%);
+    box-shadow: inset 0 1px 1px #ffffff5c, inset 0 0 0 1px #ffffff26, 0 6px 16px #05082733;
+  }
 }
 
 .ly--2 {
-  top: 186px;
-  height: 192px;
-  padding: 14px 16px;
+  top: 174px;
+  height: 200px;
+  padding: 14px 17px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  border-radius: 18px;
-  border: 1px solid rgba(143, 174, 255, 0.18);
-  background: #202e4b;
+  border-radius: 26px;
 }
 
 .ly2__head {
   align-self: stretch;
   display: flex;
   justify-content: space-between;
-  font-size: 10px;
-  color: #c4cee4;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .ly2__ring {
+  width: 124px;
+  height: 124px;
   flex: none;
   margin-top: 8px;
   font-family: var(--font-sans);
 }
 
 .ly2__foot {
-  margin-top: 8px;
-  font-size: 10px;
-  color: #c4cee4;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 550;
 }
 
 .ly--3 {
-  top: 390px;
-  height: 68px;
+  top: 384px;
+  height: 66px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 9px;
@@ -469,43 +486,53 @@ button[aria-current='step'] {
 }
 
 .ly3__card {
+  position: relative;
   min-width: 0;
-  padding: 9px 12px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  background: #141b27;
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+  padding: 11px 12px;
+  border-radius: 19px;
+  svg {
+    position: absolute;
+    top: 14px;
+    right: 11px;
+    width: 18px;
+    stroke: var(--accent-phone);
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+    color: var(--accent-phone);
+  }
+  &:last-child { --accent-phone: #ffbf92; }
 }
 
 .ly3__value {
   font-size: 19px;
   font-weight: 600;
-  color: #eef2fa;
 }
 
 .ly3__unit {
   font-size: 10px;
   font-weight: 400;
-  color: #8d99af;
 }
 
 .ly3__label {
-  margin-top: 2px;
-  font-size: 8.5px;
-  color: #8d99af;
+  margin-top: 3px;
+  font-size: 10px;
+  color: var(--muted);
 }
 
 .ly--4 {
-  top: 470px;
-  height: 40px;
+  top: 460px;
+  height: 42px;
   padding: 0 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-radius: 12px;
-  background: #a8bdff;
+  border-radius: 22px;
+  background: linear-gradient(110deg, #8bffec, #80ccff);
+  box-shadow: inset 0 1px 2px #fff9, 0 5px 16px #06153038;
   color: #0d1730;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 650;
 }
 
@@ -516,27 +543,31 @@ button[aria-current='step'] {
 
 .ly--5 {
   transition-delay: 0.15s;
-  top: 518px;
-  height: 44px;
+  top: 512px;
+  height: 50px;
   display: flex;
   justify-content: space-around;
   align-items: center;
-  border-radius: 10px;
-  background: #0e1219;
-  box-shadow: none;
-  font-size: 8.5px;
+  border-radius: 26px;
+  padding: 0 4px;
+  font-size: 9px;
   font-weight: 550;
-  color: #a4afc4;
+  color: var(--muted);
 }
 
 .ly5__tab {
+  flex: 1;
+  padding: 4px 0;
+  border-radius: 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2px;
 
   &.is-active {
-    color: #a8bdff;
+    color: var(--accent-phone);
+    background: #ffffff20;
+    box-shadow: inset 0 1px 1px #ffffff45;
   }
 }
 
@@ -754,6 +785,14 @@ button[aria-current='step'] {
 }
 
 .ph--android {
+  --ink: #142e29;
+  --muted: #38524c;
+  --ring-start: #006955;
+  --ring-end: #006955;
+  --track: #00695526;
+  --accent-phone: #006955;
+  font-family: Roboto, 'Segoe UI', system-ui, sans-serif;
+
   .ph__shell {
     border-radius: 32px;
     border-color: #4a505b;
@@ -762,6 +801,7 @@ button[aria-current='step'] {
 
   .ph__screen {
     border-radius: 26px;
+    background: #f3f8f2;
   }
 
   // Punch-hole camera instead of the Dynamic Island.
@@ -773,35 +813,62 @@ button[aria-current='step'] {
     border-radius: 50%;
   }
 
-  .ph__status {
-    font-family: Roboto, 'Segoe UI', system-ui, sans-serif;
-  }
+  .ly1__avatar { background: #d8eabe; color: #274511; }
+  .ly1__title { font-weight: 520; letter-spacing: -0.015em; }
 
   .ph__home {
     width: 72px;
     height: 3px;
     margin-left: -36px;
-    background: #9aa3b2;
+    background: var(--ink);
   }
 
   // Material 3: larger card radius, pill button, nav bar with an active indicator.
   .ly--2 {
-    border-radius: 24px;
+    border-radius: 30px;
+    background: #b5f1dc;
+  }
+
+  .ly3__card {
+    background: #e3edaf;
+    border-radius: 22px 10px 10px 22px;
+    --accent-phone: #466323;
+    &:last-child {
+      background: #ffdcc8;
+      border-radius: 10px 22px 22px 10px;
+      --accent-phone: #9a491d;
+    }
   }
 
   .ly--4 {
     border-radius: 999px;
+    background: #006955;
+    color: white;
+    box-shadow: none;
+    flex-direction: row-reverse;
+    justify-content: center;
+    gap: 8px;
   }
 
   .ly--5 {
-    border-radius: 0 0 20px 20px;
-    background: #121823;
+    inset-inline: 7px;
+    height: 73px;
+    padding-bottom: 20px;
+    border-radius: 0 0 25px 25px;
+    background: #e0ede6;
+  }
+
+  .ly5__tab.is-active {
+    background: transparent;
+    box-shadow: none;
+    color: var(--ink);
+    font-weight: 700;
   }
 
   .ly5__tab.is-active .ly5__icon {
     width: 38px;
     border-radius: 999px;
     border-color: transparent;
-    background: rgba(168, 189, 255, 0.28);
+    background: #95debf;
   }
 }

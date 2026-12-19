@@ -107,8 +107,14 @@
             <div class="ph__screen"></div>
             <div class="ph__island"></div>
             <div class="mono ph__status">
-              <span>{{ m.time }}</span
-              ><span>{{ m.signal }}</span>
+              <span>{{ m.time }}</span>
+              <svg width="45" height="11" viewBox="0 0 45 11" fill="currentColor" aria-hidden="true">
+                <path d="M0 10V7h2v3zm3 0V5h2v5zm3 0V3h2v7zm3 0V1h2v9z"/>
+                <path d="M14 4q6-6 12 0l-1.4 1.4q-4.6-4.4-9.2 0zm2.4 2.4q3.6-3.6 7.2 0l-1.4 1.4q-2.2-2-4.4 0zM18.8 9q1.2-1.4 2.4 0L20 10.3z"/>
+                <rect x="29" y="2" width="13" height="7" rx="2" fill="none" stroke="currentColor"/>
+                <rect x="30.3" y="3.3" width="10.4" height="4.4" rx="1"/>
+                <path d="M43 4h1v3h-1z"/>
+              </svg>
             </div>
 
             <div
@@ -117,7 +123,12 @@
               [style.opacity]="layers()[0].opacity"
             >
               <div class="ly1__top">
-                <span class="ly1__brand">{{ m.brand }}</span>
+                <span class="ly1__brand">
+                  <svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true">
+                    <path d="M2 10h4l3-7 4 12 3-7h4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  {{ m.brand }}
+                </span>
                 <span class="ly1__avatar">{{ m.avatar }}</span>
               </div>
               <div class="mono ly1__date">{{ m.date }}</div>
@@ -142,12 +153,18 @@
                 aria-hidden="true"
                 focusable="false"
               >
+                <defs>
+                  <linearGradient id="move-progress" x1="0%" y1="0%" x2="95%" y2="100%">
+                    <stop stop-color="var(--ring-start)" />
+                    <stop offset="1" stop-color="var(--ring-end)" />
+                  </linearGradient>
+                </defs>
                 <circle
                   cx="52"
                   cy="52"
                   r="42"
                   fill="none"
-                  stroke="rgba(168,189,255,.15)"
+                  stroke="var(--track)"
                   stroke-width="9"
                 />
                 <circle
@@ -155,7 +172,7 @@
                   cy="52"
                   r="42"
                   fill="none"
-                  stroke="#A8BDFF"
+                  stroke="url(#move-progress)"
                   stroke-width="9"
                   stroke-linecap="round"
                   stroke-dasharray="221.7 263.9"
@@ -167,11 +184,11 @@
                   text-anchor="middle"
                   font-size="22"
                   font-weight="700"
-                  fill="#EEF2FA"
+                  fill="currentColor"
                 >
                   {{ m.ringValue }}
                 </text>
-                <text x="52" y="70" text-anchor="middle" font-size="7.5" fill="#8D99AF">
+                <text x="52" y="70" text-anchor="middle" font-size="8" fill="currentColor">
                   {{ m.ringSub }}
                 </text>
               </svg>
@@ -184,10 +201,18 @@
               [style.opacity]="layers()[2].opacity"
             >
               <div class="ly3__card">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="14" cy="4" r="2" fill="currentColor"/>
+                  <path d="m5 12 2-4 5-1 4 5h4M12 7l-2 7 5 3 1 5M10 14l-2 5-5 2"/>
+                </svg>
                 <div class="ly3__value">{{ m.statSteps }}</div>
                 <div class="ly3__label">{{ m.statStepsLabel }}</div>
               </div>
               <div class="ly3__card">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="14" r="8"/>
+                  <path d="M10 2h4m-2 0v3m6 3 2-2m-8 8 3-4"/>
+                </svg>
                 <div class="ly3__value">
                   {{ m.statMinutes }}<span class="ly3__unit">&nbsp;{{ m.statMinutesUnit }}</span>
                 </div>
