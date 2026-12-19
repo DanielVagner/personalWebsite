@@ -67,7 +67,7 @@ components. The header and footer stay mounted. Router View Transitions provide
 a short content crossfade, with reduced-motion support. The router restores scroll
 positions on back/forward navigation and supports direct fragment links.
 
-- `/nebunny` — game presentation, screenshot gallery and on-demand 80-second trailer (Czech and English narration and captions)
+- `/nebunny` — game presentation, screenshot gallery and on-demand 72-second Google Play trailer (Czech and English narration and captions)
 - `/nebunny/privacy-policy` — privacy policy for the game, site and support
 - `/nebunny/terms` — terms of use in Czech, English, German and Spanish
 - `/nebunny/support` — support contact
