@@ -252,6 +252,20 @@ app-root.nebunny {
   .gallery {
     margin-top: 36px;
   }
+  .categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 16px;
+    button {
+      min-width: 0;
+      padding-inline: clamp(8px, 2vw, 18px);
+      &[aria-pressed='true'] {
+        background: var(--tint);
+        color: var(--accent);
+      }
+    }
+  }
   .gallery-main {
     overflow: hidden;
     border-radius: var(--radius-lg);

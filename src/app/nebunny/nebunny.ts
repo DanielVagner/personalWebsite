@@ -31,18 +31,6 @@ const copy = {
     support: 'Podpora',
     terms: 'Podmínky',
     back: 'Zpět na Nebunny',
-    planets: 'Sedm světů k objevování.',
-    planetsDesc: 'Každá planeta přináší nové prostředí, schopnosti a přátele.',
-    gallery: [
-      'Mořská perla',
-      'Podmořský svět',
-      'Krystalové jeskyně',
-      'Mlhovina Cukrová vata',
-      'Vesmírné dobrodružství',
-      'Přátelé a výzvy',
-      'Jetpack a skoky',
-      'Hra pro každého',
-    ],
     family: 'Dobrodružství pro celou rodinu.',
     familyDesc: 'Jednoduché ovládání pro nejmenší hráče, více výzev pro zkušenější objevitele.',
     features: [
@@ -70,18 +58,6 @@ const copy = {
     support: 'Support',
     terms: 'Terms of use',
     back: 'Back to Nebunny',
-    planets: 'Seven worlds to discover.',
-    planetsDesc: 'Every planet brings a new environment, abilities and friends.',
-    gallery: [
-      'Pearl Sea',
-      'Underwater world',
-      'Crystal Caves',
-      'Cotton Candy Nebula',
-      'Space adventure',
-      'Friends and challenges',
-      'Jetpack and jumps',
-      'A game for everyone',
-    ],
     family: 'An adventure for the whole family.',
     familyDesc:
       'Simple controls for little players, with more challenges for experienced explorers.',
@@ -190,8 +166,6 @@ export class Nebunny {
   readonly home = signal(location.pathname + location.search);
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
-  readonly selected = signal(0);
-  readonly screenshots = [1, 2, 3, 4, 5, 6, 7, 8];
 
   constructor() {
     inject(ViewportScroller).setOffset(() => [
@@ -262,10 +236,5 @@ export class Nebunny {
   playTrailer(player: HTMLVideoElement): void {
     // The anchor still leads to the native controls if the browser blocks playback.
     void player.play().catch(() => player.focus({ preventScroll: true }));
-  }
-  move(direction: number): void {
-    this.selected.update(
-      (i) => (i + direction + this.screenshots.length) % this.screenshots.length,
-    );
   }
 }

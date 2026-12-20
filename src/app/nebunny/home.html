@@ -44,28 +44,38 @@
     </div>
   </section>
   <section class="section container" id="game">
+    <div
+      class="categories"
+      appReveal
+      role="group"
+      [attr.aria-label]="state.lang() === 'cs' ? 'Ukázky ze hry' : 'Game gallery'"
+    >
+      @for (item of galleries; track item; let i = $index) {
+        <button matButton [attr.aria-pressed]="category() === i" (click)="selectCategory(i)">
+          {{ item.label[state.lang()] }}
+        </button>
+      }
+    </div>
     <div class="section-top" appReveal>
-      <h2 class="h h2">{{ state.t().planets }}</h2>
-      <p class="section-intro">{{ state.t().planetsDesc }}</p>
+      <h2 class="h h2">{{ gallery().title[state.lang()] }}</h2>
+      <p class="section-intro">{{ gallery().description[state.lang()] }}</p>
     </div>
     <div class="gallery" appReveal>
+      @let current = screenshots()[selected()];
       <div class="gallery-main">
-        <img
-          [src]="'/nebunny-media/world-' + state.screenshots[state.selected()] + '.png'"
-          [alt]="state.t().gallery[state.selected()]"
-        />
+        <img [src]="current.src" [alt]="current.caption" />
         <div class="gallery-overlay">
-          <h3 aria-live="polite">{{ state.t().gallery[state.selected()] }}</h3>
+          <h3 aria-live="polite">{{ current.caption }}</h3>
           <div class="arrows">
             <button
               matIconButton
-              (click)="state.move(-1)"
+              (click)="move(-1)"
               [attr.aria-label]="state.lang() === 'cs' ? 'Předchozí snímek' : 'Previous screenshot'"
             >
               ←</button
             ><button
               matIconButton
-              (click)="state.move(1)"
+              (click)="move(1)"
               [attr.aria-label]="state.lang() === 'cs' ? 'Další snímek' : 'Next screenshot'"
             >
               →
@@ -74,13 +84,13 @@
         </div>
       </div>
       <div class="thumbs">
-        @for (i of state.screenshots; track i) {
+        @for (shot of screenshots(); track shot.src; let i = $index) {
           <button
-            (click)="state.selected.set(i - 1)"
-            [attr.aria-pressed]="state.selected() === i - 1"
-            [attr.aria-label]="state.t().gallery[i - 1]"
+            (click)="selected.set(i)"
+            [attr.aria-pressed]="selected() === i"
+            [attr.aria-label]="shot.caption"
           >
-            <img [src]="'/nebunny-media/world-' + i + '.png'" alt="" />
+            <img [src]="shot.src" alt="" />
           </button>
         }
       </div>

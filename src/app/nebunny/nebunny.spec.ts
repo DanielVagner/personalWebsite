@@ -74,6 +74,26 @@ describe('Nebunny', async () => {
     expect(image.getAttribute('src')).toBe('/nebunny-media/world-3.png');
   });
 
+  it('resets the gallery on category changes and localizes the garden in place', async () => {
+    const root = await render('/nebunny?lang=en');
+    const categories = root.querySelectorAll<HTMLButtonElement>('.categories button');
+    const image = root.querySelector<HTMLImageElement>('.gallery-main img')!;
+    root.querySelectorAll<HTMLButtonElement>('.thumbs button')[7].click();
+    fixture.detectChanges();
+    categories[3].click();
+    fixture.detectChanges();
+    expect(image.getAttribute('src')).toBe('/nebunny-media/carroton.png');
+    expect(root.querySelectorAll('.thumbs button')).toHaveLength(4);
+    root.querySelector<HTMLButtonElement>('[aria-label="Next screenshot"]')!.click();
+    fixture.detectChanges();
+    expect(image.getAttribute('src')).toBe('/nebunny-media/garden-en.webp');
+    root.querySelector<HTMLButtonElement>('.langs button')!.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(image.getAttribute('src')).toBe('/nebunny-media/garden-cs.webp');
+    expect(image.alt).toBe('Sklizeň mrkví');
+  });
+
   it('navigates between lazy routes while keeping the header and theme control mounted', async () => {
     const root = await render('/nebunny?lang=cs');
     const header = root.querySelector('header');
