@@ -1,25 +1,48 @@
 <main>
   <section class="hero container">
     <div class="hero-copy">
-      <div class="eyebrow game-id">Nebunny · {{ state.t().footer }}</div>
+      <div class="eyebrow game-id">Nebunny · {{ state.t().release }}</div>
       <h1 class="h">
         {{ state.t().title }}<br /><span class="accent">{{ state.t().headline }}</span>
       </h1>
       <p>{{ state.t().description }}</p>
       <div class="actions">
         <a
+          href="https://play.google.com/store/apps/details?id=com.nebunnygame.nebunny&hl={{
+            state.lang()
+          }}"
+          [attr.aria-label]="state.t().downloadLabel"
+          matButton="filled"
+          class="btn btn--lg"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          {{ state.t().download }}
+        </a>
+        <a
           [href]="state.home() + '#trailer'"
           (click)="state.playTrailer(player)"
-          matButton="filled"
+          matButton="outlined"
           class="btn btn--lg"
           ><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M7 4v16l13-8Z" /></svg
           >{{ state.t().trailer }}</a
-        ><a [href]="state.home() + '#game'" matButton="outlined" class="btn btn--lg"
-          >{{ state.t().explore }} <span aria-hidden="true">↓</span></a
-        ><a [routerLink]="state.routeLink('privacy-policy')" matButton class="btn privacy">{{
-          state.t().privacy
-        }}</a>
+        >
+        <div class="action-links">
+          <a [href]="state.home() + '#game'" matButton class="btn"
+            >{{ state.t().explore }} <span aria-hidden="true">↓</span></a
+          >
+          <a [routerLink]="state.routeLink('privacy-policy')" matButton class="btn">{{
+            state.t().privacy
+          }}</a>
+        </div>
       </div>
     </div>
     <div class="hero-visual" aria-hidden="true">

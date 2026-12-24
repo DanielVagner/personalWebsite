@@ -58,6 +58,22 @@ describe('Nebunny', async () => {
     );
   });
 
+  it('announces the release and links to Nebunny on Google Play in the selected language', async () => {
+    const root = await render('/nebunny');
+    const download = root.querySelector<HTMLAnchorElement>('.actions a')!;
+    const listing = 'https://play.google.com/store/apps/details?id=com.nebunnygame.nebunny';
+    expect(root.querySelector('.game-id')?.textContent).toContain('Nově na Google Play');
+    expect(download.textContent.trim()).toBe('Stáhnout hru');
+    expect(download.href).toBe(listing + '&hl=cs');
+
+    root.querySelector<HTMLButtonElement>('.langs [lang=en]')!.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(root.querySelector('.game-id')?.textContent).toContain('Out now on Google Play');
+    expect(download.textContent.trim()).toBe('Download');
+    expect(download.href).toBe(listing + '&hl=en');
+  });
+
   it('cycles the gallery and selects a thumbnail', async () => {
     const root = await render('/nebunny?lang=en');
     const image = root.querySelector<HTMLImageElement>('.gallery-main img')!;

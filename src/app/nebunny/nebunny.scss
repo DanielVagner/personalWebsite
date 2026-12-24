@@ -98,6 +98,10 @@ app-root.nebunny {
     margin-top: 32px;
     align-items: center;
   }
+  .action-links {
+    display: flex;
+    flex-wrap: wrap;
+  }
 
   .hero-visual {
     position: relative;
@@ -497,11 +501,6 @@ app-root.nebunny {
   }
 
   @include down(1100px) {
-    .actions .privacy {
-      flex-basis: 100%;
-      justify-content: flex-start;
-      padding-left: 0;
-    }
     .divider,
     .product {
       display: none;
@@ -570,9 +569,9 @@ app-root.nebunny {
     .actions .btn {
       flex: auto;
       font-size: 14px;
-      padding-inline: 12px;
+      padding-inline: 8px;
     }
-    .actions .privacy {
+    .action-links {
       justify-content: center;
       flex-basis: 100%;
     }

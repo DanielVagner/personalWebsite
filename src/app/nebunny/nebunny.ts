@@ -22,6 +22,9 @@ import { protectContact } from '../core/contact-protection';
 
 const copy = {
   cs: {
+    release: 'Nově na Google Play',
+    download: 'Stáhnout hru',
+    downloadLabel: 'Stáhnout hru Nebunny z Google Play',
     title: 'Malý zajíček.',
     headline: 'Velké vesmírné dobrodružství.',
     description:
@@ -49,6 +52,9 @@ const copy = {
     footer: 'Rodinná vesmírná adventura',
   },
   en: {
+    release: 'Out now on Google Play',
+    download: 'Download',
+    downloadLabel: 'Download Nebunny on Google Play',
     title: 'Little bunny.',
     headline: 'Big space adventure.',
     description:
